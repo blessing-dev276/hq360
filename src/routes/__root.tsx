@@ -135,7 +135,7 @@ function RootComponent() {
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
-        {platformHome && <ExpertSignupDialog />}
+        {platformHome && <><CookieBanner /><VisitTracker /><ExpertSignupDialog /></>}
         {!privateAudit && !platformHome && (
           <>
             <SiteFooter />

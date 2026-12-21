@@ -3,8 +3,10 @@ import { expertTestimonials } from "./expert-testimonials.server";
 import { expertReviews } from "./expert-reviews.server";
 
 const DOMAIN = "hq360.space";
-const RESERVED = new Set(["www","admin","api","app","auth","dashboard","expert","experts","mail","smtp","imap","pop","ftp","dns","ns1","ns2","cdn","assets","static","status","support","billing","payments","checkout","track","scout","staging","dev","preview","autodiscover","autoconfig"]);
-const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+import { RESERVED, SLUG, normalizeConfig, themeCss, type SiteConfig } from "./expert-site-config";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import type { SupabaseClient } from "@supabase/supabase-js";
+export const siteDb = () => supabaseAdmin as SupabaseClient;
 type Target = { slug: string; valid: boolean; preview: boolean };
 export function expertSiteTarget(url: URL): Target | null {
   const host = url.hostname.toLowerCase();
@@ -23,7 +25,7 @@ export function expertSiteTarget(url: URL): Target | null {
 
 type Row = Record<string, unknown>;
 const str = (v: unknown) => typeof v === "string" ? v : "";
-const esc = (v: unknown) => str(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] ?? ""));
+export const esc = (v: unknown) => str(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] ?? ""));
 function safeUrl(v: unknown): string {
   try {
     const raw = str(v).trim();
@@ -65,13 +67,30 @@ export async function handleExpertSite(request: Request, target: Target): Promis
   if (!target.valid) return response(request, errorPage("Website not found"), 404);
   if (request.method !== "GET" && request.method !== "HEAD") return response(request, errorPage("Method not allowed"), 405);
   try {
+    // Resolve unique current profile or its reserved alias; public visibility is checked again.
+    const alias = await siteDb().from("expert_slug_aliases").select("expert_id").eq("slug",target.slug).maybeSingle();
+    if (alias.error) throw alias.error;
     // Service role bypasses RLS. Only select public fields and bind all child queries
     // to the unique approved profile resolved from the trusted request hostname.
-    const { data: profile, error } = await expertProfiles()
+    const query = expertProfiles()
       .select("id, slug, full_name, headline, summary, bio, photo_url, specialties, location, website_url, linkedin_url, fiverr_url, upwork_url")
-      .eq("slug", target.slug).eq("is_public", true).eq("status", "approved").maybeSingle();
+      .eq("is_public", true).eq("status", "approved");
+    const {data: profile,error} = await query.eq(alias.data ? "id" : "slug", alias.data?.expert_id ?? target.slug).maybeSingle();
     if (error) throw error;
     if (!profile) return response(request, errorPage("Website not found"), 404);
+    const settings = await siteDb().from("expert_site_settings").select("published_config,username,published").eq("expert_id",profile.id).maybeSingle();
+    if (settings.error) throw settings.error;
+    if (settings.data?.published === false) return response(request,errorPage("Website not found"),404);
+    const config = normalizeConfig(settings.data?.published_config);
+    const canonicalSlug = settings.data?.username || profile.slug;
+    const body = await renderExpertSite(profile, config, canonicalSlug);
+    return response(request, body, 200, target.preview);
+  } catch {
+    return response(request,errorPage("Website temporarily unavailable"),503);
+  }
+}
+
+export async function renderExpertSite(profile: Row, config: SiteConfig, slug: string): Promise<string> {
     const [portfolio, testimonials, reviews] = await Promise.all([
       expertPortfolioItems().select("title, description, image_url, video_url, external_link, source:portfolio_items(title, description, media_url, thumbnail_url, external_link)")
         .eq("expert_id", profile.id).eq("status", "approved").order("sort_order").order("created_at"),
@@ -82,24 +101,20 @@ export async function handleExpertSite(request: Request, target: Target): Promis
     ]);
     if (portfolio.error || testimonials.error || reviews.error) throw new Error("Expert website content unavailable");
     const p = profile as Row;
-    const name = str(p.full_name) || target.slug;
-    const headline = str(p.headline);
-    const bio = str(p.bio) || str(p.summary);
+    const name = config.brand || str(p.full_name) || slug;
+    const headline = config.headline || str(p.headline);
+    const bio = config.about || str(p.bio) || str(p.summary);
     const skills = Array.isArray(p.specialties) ? p.specialties.filter(v => typeof v === "string") : [];
     const photo = image(p.photo_url, name, "portrait") || '<div class="portrait initial" aria-hidden="true">' + esc(name.split(/\s+/).slice(0,2).map(n => n[0]).join("")) + '</div>';
-    const work = (portfolio.data ?? []).map((item: Row) => {
+    const work = (config.showWork ? portfolio.data ?? [] : []).map((item: Row) => {
       const src = (Array.isArray(item.source) ? item.source[0] : item.source) as Row | null;
       return '<article class="card">' + image(src?.thumbnail_url || src?.media_url || item.image_url, src?.title || item.title) + video(item.video_url) + '<h3>' + esc(src?.title || item.title) + '</h3><p class="muted">' + esc(src?.description || item.description) + '</p>' + link(src?.external_link || item.external_link, "View project") + '</article>';
     }).join("");
-    const quotes = (testimonials.data ?? []).map((t: Row) => '<article class="card">' + video(t.video_url) + (t.quote ? '<p class="quote">“' + esc(t.quote) + '”</p>' : "") + '<strong>' + esc(t.client_name) + '</strong><p class="muted">' + esc(t.client_role) + '</p></article>').join("");
-    const feedback = (reviews.data ?? []).map((r: Row) => '<article class="card">' + (typeof r.rating === "number" && r.rating >= 1 && r.rating <= 5 ? '<p class="tag">' + r.rating + '/5</p>' : "") + '<p class="quote">' + esc(r.review_text) + '</p><strong>' + esc(r.client_name) + '</strong><p class="muted">' + esc(r.platform) + '</p>' + image(r.screenshot_url, "Review screenshot") + '</article>').join("");
+    const quotes = (config.showReviews ? testimonials.data ?? [] : []).map((t: Row) => '<article class="card">' + video(t.video_url) + (t.quote ? '<p class="quote">“' + esc(t.quote) + '”</p>' : "") + '<strong>' + esc(t.client_name) + '</strong><p class="muted">' + esc(t.client_role) + '</p></article>').join("");
+    const feedback = (config.showReviews ? reviews.data ?? [] : []).map((r: Row) => '<article class="card">' + (typeof r.rating === "number" && r.rating >= 1 && r.rating <= 5 ? '<p class="tag">' + r.rating + '/5</p>' : "") + '<p class="quote">' + esc(r.review_text) + '</p><strong>' + esc(r.client_name) + '</strong><p class="muted">' + esc(r.platform) + '</p>' + image(r.screenshot_url, "Review screenshot") + '</article>').join("");
     const socials = link(p.linkedin_url,"LinkedIn") + link(p.fiverr_url,"Fiverr") + link(p.upwork_url,"Upwork") + link(p.website_url,"Website");
     const section = (id: string, title: string, contents: string) => contents ? '<section class="section" id="' + id + '"><h2>' + title + '</h2><div class="grid">' + contents + '</div></section>' : "";
-    const canonical = "https://" + target.slug + "." + DOMAIN + "/";
-    const legacy = "https://www.hq360.space/experts/" + encodeURIComponent(target.slug);
-    const body = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(name + (headline ? " — " + headline : "")) + '</title><meta name="description" content="' + esc((str(p.summary) || headline).slice(0,160)) + '"><link rel="canonical" href="' + canonical + '"><style>' + css + '</style></head><body><header><a class="brand" href="#top">' + esc(name) + '</a><nav aria-label="Main navigation">' + (bio ? '<a href="#about">About</a>' : "") + (work ? '<a href="#work">Work</a>' : "") + (quotes || feedback ? '<a href="#reviews">Reviews</a>' : "") + '<a href="#contact">Contact</a></nav></header><main id="top"><section class="hero"><div>' + (p.location ? '<p class="tag">' + esc(p.location) + '</p>' : "") + '<h1>' + esc(name) + '</h1><p class="headline">' + esc(headline) + '</p><p class="muted">' + esc(p.summary) + '</p><div class="skills">' + skills.map(s => '<span class="skill">' + esc(s) + '</span>').join("") + '</div><a class="btn" href="#contact">Let’s work together</a></div>' + photo + '</section>' + (bio ? '<section class="section" id="about"><h2>About me</h2><p>' + esc(bio) + '</p></section>' : "") + section("work","Selected work",work) + section("reviews","Client feedback",quotes + feedback) + '<section class="contact" id="contact"><h2>Let’s talk.</h2><p>Connect with me or enquire through HQ360.</p>' + socials + '<p><a class="link" href="' + legacy + '">View my HQ360 profile ↗</a><a class="link" href="https://www.hq360.space/contact">Enquire through HQ360 ↗</a></p></section></main><footer>Personal website powered by <a href="https://www.hq360.space">HQ360</a></footer></body></html>';
-    return response(request, body, 200, target.preview);
-  } catch {
-    return response(request, errorPage("Website temporarily unavailable"), 503);
-  }
+    const canonical = "https://" + (SLUG.test(slug) && !RESERVED.has(slug) ? slug : "www") + "." + DOMAIN + "/";
+    const legacy = "https://www.hq360.space/experts/" + encodeURIComponent(str(p.slug));
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(config.seoTitle || name + (headline ? " — " + headline : "")) + '</title><meta name="description" content="' + esc(config.seoDescription || (config.intro || str(p.summary) || headline).slice(0,160)) + '"><link rel="canonical" href="' + canonical + '"><style>' + css + themeCss(config) + '</style></head><body class="' + config.template + '"><header><a class="brand" href="#top">' + image(config.logo,name) + esc(name) + '</a><nav aria-label="Main navigation">' + (bio ? '<a href="#about">About</a>' : "") + (work ? '<a href="#work">Work</a>' : "") + (quotes || feedback ? '<a href="#reviews">Reviews</a>' : "") + (config.showContact ? '<a href="#contact">Contact</a>' : "") + '</nav></header><main id="top"><section class="hero"><div>' + (p.location ? '<p class="tag">' + esc(p.location) + '</p>' : "") + '<h1>' + esc(name) + '</h1><p class="headline">' + esc(headline) + '</p><p class="muted">' + esc(config.intro || p.summary) + '</p><div class="skills">' + skills.map(s => '<span class="skill">' + esc(s) + '</span>').join("") + '</div>' + (config.showContact ? '<a class="btn" href="#contact">Get in touch</a>' : "") + '</div>' + photo + '</section>' + (bio ? '<section class="section" id="about"><h2>About me</h2><p>' + esc(bio) + '</p></section>' : "") + section("work","Selected work",work) + section("reviews","Client feedback",quotes + feedback) + (config.showContact ? '<section class="contact" id="contact"><h2>Let’s talk.</h2><p>Find me on the web.</p>' + socials + '<p><a class="link" href="' + legacy + '">View my HQ360 profile ↗</a></p></section>' : "") + '</main><footer>Personal website powered by <a href="https://www.hq360.space">HQ360</a></footer></body></html>';
 }

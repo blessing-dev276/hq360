@@ -1,11 +1,11 @@
-import { Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { BRAND } from "@/config/brand";
 import { CARE_PLAN, PLANS, PRICING_NOTES } from "@/data/pricing";
 import { Reveal } from "../Reveal";
 import { Eyebrow } from "./Hqd";
 import { PackageCheckout } from "./PackageCheckout";
 
-export function Packages({ heading = true }: { heading?: boolean }) {
+export function Packages({ heading = true, consultFirst = false }: { heading?: boolean; consultFirst?: boolean }) {
   return (
     <>
       {heading && (
@@ -47,7 +47,14 @@ export function Packages({ heading = true }: { heading?: boolean }) {
                 ))}
               </ul>
               <div className="hqd-plan-actions">
-                <PackageCheckout plan={plan} featured={!!plan.featured} />
+                {consultFirst ? (
+                  <a href={`/contact?from=%2F&service=website-development${plan.name === "Author" ? "&audience=authors" : ""}`} className={`hqd-pay ${plan.featured ? "hqd-pay--light" : ""}`}>
+                    <span>Request a proposal</span>
+                    <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <PackageCheckout plan={plan} featured={!!plan.featured} />
+                )}
                 <a
                   className="hqd-plan-chat"
                   href={`${BRAND.whatsappHref}?text=${encodeURIComponent(

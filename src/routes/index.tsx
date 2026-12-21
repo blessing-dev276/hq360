@@ -5,9 +5,9 @@ import { buildSeo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     buildSeo({
-      title: "HQ360 SPACE — Websites, Apps, Automation & Content",
+      title: "HQ360 — Digital Growth & Technology Agency",
       description:
-        "Website and mobile app development, automation and CRM, writing and editing, translation and localization for businesses.",
+        "HQ360 builds websites, apps and CRM automations, and provides marketing, video production, creative design and publishing support for businesses.",
       path: "/",
     }),
   component: HomeExperience,

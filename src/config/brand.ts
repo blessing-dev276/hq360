@@ -29,9 +29,9 @@ export const BRAND = {
   tagline: "Websites, apps, systems and content.",
   /** One-paragraph positioning, reused in meta descriptions and the footer. */
   positioning:
-    "HQ360 builds websites, mobile apps and automation systems, and provides writing, translation and digital marketing for businesses.",
+    "HQ360 is a digital growth and technology partner for businesses, creators, authors and agencies. We build websites, apps and automations and deliver marketing, creative production and publishing support.",
   /** Short descriptor for schema.org and OG site name. */
-  descriptor: "Digital services and content agency",
+  descriptor: "Digital growth and technology agency",
   serviceArea: "Working with businesses, creators, authors and agency teams.",
 } as const;
 

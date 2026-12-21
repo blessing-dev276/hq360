@@ -41,10 +41,25 @@ export function AgencyWork({
     cases.data?.items.map((item) => toCaseStudyShape(item) as CaseStudy) ?? CASE_STUDIES;
   // Work HQ360 experts added (approved), credited to them.
   const experts = useExpertProof();
-  const items = [
+  const combined = [
     ...buildAgencyProof(portfolio.data?.items ?? [], studies),
     ...expertProof(experts.data?.portfolio ?? []),
   ];
+  // Match the same project across the agency and expert portfolios. Preserve
+  // expert attribution if a duplicate has a named contributor.
+  const unique = new Map<string, (typeof combined)[number]>();
+  for (const item of combined) {
+    const key = item.title.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const previous = unique.get(key);
+    if (!previous) unique.set(key, item);
+    else if (!previous.by && item.by) unique.set(key, {
+      ...previous,
+      by: item.by,
+      services: [...new Set([...previous.services, ...item.services])],
+      audiences: [...new Set([previous.audience, ...(previous.audiences ?? []), ...(item.audiences ?? [])])],
+    });
+  }
+  const items = [...unique.values()];
   const filtered = filterAgencyProof(items, service || chosenService, audience || chosenAudience);
   const shown = limit ? selectAgencyProof(filtered, limit) : filtered;
   return (
@@ -65,7 +80,7 @@ export function AgencyWork({
                   {s.name}
                 </option>
               ))}
-              {["author-visibility", "book-formatting", "creative-video", "book-launch"].map(
+              {["author-visibility", "book-formatting", "book-launch"].map(
                 (s) => (
                   <option key={s} value={s}>
                     {proofServiceLabel(s)}
@@ -146,6 +161,9 @@ export function AgencyWork({
                 {item.audienceLabel}
               </p>
               <h3 className="mt-2 text-xl">{item.title}</h3>
+              {/\bconcept\b|\bdesign exploration\b/i.test(item.description) && (
+                <p className="mt-1 text-xs font-medium text-muted-foreground">Concept / design example</p>
+              )}
               {item.by && (
                 <p className="mt-1 text-xs text-muted-foreground">
                   By{" "}

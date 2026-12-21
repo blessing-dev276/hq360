@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { CORE_SERVICES } from "@/data/agency";
 import { Reveal } from "../Reveal";
-import { Grain, Num, spotlight } from "./Hqd";
+import { Num, spotlight } from "./Hqd";
 
-/** Numbered service cards plus the "Become an Expert" card (homepage, About). */
+/** Client-facing service cards (homepage, About). */
 export function ServiceCards() {
   return (
     <div className="hqd-cards">
@@ -39,31 +39,6 @@ export function ServiceCards() {
           </Link>
         </Reveal>
       ))}
-      <Reveal delay={CORE_SERVICES.length * 70}>
-        <Link
-          to="/expert-signup"
-          preload="intent"
-          className="hqd-card hqd-card--join"
-          onPointerMove={spotlight}
-        >
-          <Grain />
-          <span className="hqd-card-top">
-            <span className="hqd-num" style={{ color: "#fff" }}>
-              Join us
-            </span>
-            <span className="hqd-card-arrow" aria-hidden="true">
-              <ArrowUpRight size={18} strokeWidth={2.4} />
-            </span>
-          </span>
-          <span className="hqd-card-body">
-            <h3 style={{ fontSize: "clamp(2.2rem, 3.4vw, 3rem)" }}>Become an Expert</h3>
-            <p>
-              Writers, designers, developers and marketers — apply to work alongside HQ360 and get a
-              public expert profile.
-            </p>
-          </span>
-        </Link>
-      </Reveal>
     </div>
   );
 }

@@ -3,18 +3,18 @@ import { MarketingHero } from "../MarketingHero";
 export function HomeHero() {
   return (
     <MarketingHero
-      eyebrow="Your ambition. Our expertise."
+      eyebrow="Your digital growth partner"
       title={
         <>
-          Your next big idea.
+          Build better digital experiences.
           <br />
-          Let’s <em>build it.</em>
+          <em>Grow your business.</em>
         </>
       }
-      description="Websites, apps, automation and content — brought together by one team to help your business move forward."
-      primary={{ label: "Start a project", href: "#project-inquiry" }}
+      description="One connected team to build your website or app, automate your operations, and create marketing and content that help customers discover you."
+      primary={{ label: "Discuss your project", href: "#project-inquiry" }}
       secondary={{ label: "Explore our work", href: "#work" }}
-      highlights={["Websites & apps", "Automation & CRM", "Content & marketing"]}
+      highlights={["Technology & design", "Automation & CRM", "Marketing & creative"]}
     />
   );
 }

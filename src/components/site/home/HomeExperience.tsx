@@ -8,7 +8,8 @@ import { TestimonialStrip } from "../TestimonialStrip";
 import { ProjectInquiryForm } from "../ProjectInquiryForm";
 import { Eyebrow, Grain, Num, PersonCard, Pill } from "../hqd/Hqd";
 import { HomeHero } from "../hqd/HomeHero";
-import { WorkArc } from "../hqd/WorkArc";
+import { AgencyWork } from "../AgencyWork";
+import { ExpertVoices } from "../ExpertVoices";
 import { Packages } from "../hqd/Packages";
 import { ServiceCards } from "../hqd/ServiceCards";
 
@@ -18,6 +19,26 @@ export function HomeExperience() {
   return (
     <div className="hqd dark">
       <HomeHero />
+
+      <section id="work" className="hqd-section">
+        <div className="hqd-wrap">
+          <Reveal className="hqd-split">
+            <div>
+              <Eyebrow>Selected work</Eyebrow>
+              <h2 className="hqd-h2">See what we build.</h2>
+            </div>
+            <div className="hqd-split-aside">
+              <p className="hqd-lede">Explore delivered projects and expert portfolio examples across technology, marketing and creative work.</p>
+              <Pill to="/work" tone="orange">View our portfolio</Pill>
+            </div>
+          </Reveal>
+          <AgencyWork limit={4} />
+        </div>
+      </section>
+
+      <div className="hqd-wrap">
+        <ExpertVoices title="What our experts’ clients say" limit={3} />
+      </div>
 
       <section className="hqd-section">
         <div className="hqd-wrap">
@@ -32,7 +53,7 @@ export function HomeExperience() {
             </div>
             <div className="hqd-split-aside hqd-about-copy">
               <p className="hqd-lede">
-                One connected team for the website, the systems behind it and the words on it.
+                Your technology, creative and marketing team, working toward the same goal.
               </p>
               <p className="hqd-body">{BRAND.positioning}</p>
               <p className="hqd-body">
@@ -63,19 +84,18 @@ export function HomeExperience() {
             <div>
               <Eyebrow>Services</Eyebrow>
               <h2 className="hqd-h2">
-                What we can
+                Build. Automate.
                 <br />
-                help you with
+                Market.
               </h2>
             </div>
             <div className="hqd-split-aside">
               <p className="hqd-lede">
-                From strategy to shipped product — the right skills for the job, not a bundle you
-                don’t need.
+                Get the right technology and creative support for your next stage of growth.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
                 <p className="hqd-body" style={{ maxWidth: "16rem" }}>
-                  Pick one service or combine them. We’ll tell you honestly what fits.
+                  Choose a service or combine them around one clear brief.
                 </p>
                 <Pill to="/services" tone="orange">
                   All services
@@ -121,23 +141,13 @@ export function HomeExperience() {
         </div>
       </section>
 
-      <section id="work" className="hqd-section" style={{ paddingTop: 0 }}>
+      <section className="hqd-section" style={{ paddingTop: 0 }}>
         <div className="hqd-wrap">
-          <Reveal className="hqd-arc-head">
-            <Eyebrow>Behind the work</Eyebrow>
-            <h2 className="hqd-h2">
-              Curious what else
-              <br />
-              we’ve created?
-            </h2>
-            <p className="hqd-body">
-              Websites, author launches, covers, films and campaigns. Drag the reel, or open the
-              full collection.
-            </p>
-            <Pill to="/work">See more projects</Pill>
+          <Reveal>
+            <Eyebrow>Our process</Eyebrow>
+            <h2 className="hqd-h2">A clear path from idea to launch</h2>
           </Reveal>
         </div>
-        <WorkArc />
         <div className="hqd-wrap">
           <ol className="hqd-steps">
             {AGENCY_PROCESS.map(([title, body], index) => (
@@ -153,7 +163,7 @@ export function HomeExperience() {
 
       <section className="hqd-section" style={{ paddingTop: 0 }}>
         <div className="hqd-wrap">
-          <Packages />
+          <Packages consultFirst />
         </div>
       </section>
 
@@ -176,9 +186,6 @@ export function HomeExperience() {
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
                 <Pill to="/experts" tone="orange">
                   Meet all experts
-                </Pill>
-                <Pill to="/expert-signup" tone="ghost">
-                  Become an Expert
                 </Pill>
               </div>
             </div>

@@ -14,7 +14,7 @@ export const CORE_SERVICES: CoreService[] = [
   {
     slug: "website-development",
     name: "Website Development",
-    description: "Business websites, portfolios and useful paths from a visit to an inquiry.",
+    description: "Business websites, landing pages and online experiences designed to turn visits into enquiries.",
     audience:
       "For businesses explaining their services, creators presenting their work and agencies delivering a client website.",
     problems: [
@@ -55,7 +55,7 @@ export const CORE_SERVICES: CoreService[] = [
     slug: "mobile-app-development",
     name: "Mobile App Development",
     description:
-      "Mobile applications scoped around the tasks your customers or team need to complete.",
+      "Mobile and web applications that turn your idea into a useful, working product.",
     audience:
       "For businesses with a recurring mobile workflow and agencies needing support to deliver an app.",
     problems: [
@@ -96,7 +96,7 @@ export const CORE_SERVICES: CoreService[] = [
     slug: "automation-crm",
     name: "Automation & CRM",
     description:
-      "Organised customer records, clear follow-ups and connections between your everyday tools.",
+      "CRM, workflow automation and AI-assisted systems that reduce manual work and keep follow-ups organised.",
     audience:
       "For teams handling inquiries, estimates, appointments or repeat customers, including agencies implementing client workflows.",
     problems: [
@@ -217,6 +217,33 @@ export const CORE_SERVICES: CoreService[] = [
         q: "How do you report results?",
         a: "We agree the metrics that matter for your goals up front and report against those on a regular schedule.",
       },
+    ],
+  },
+  {
+    slug: "creative-video",
+    name: "Creative & Video Production",
+    description: "Brand visuals, campaign creative and cinematic or short-form video built around your audience.",
+    audience: "For businesses, creators, authors and agencies that need distinctive design and video content.",
+    problems: [
+      "Your message is hard to communicate with text alone.",
+      "Your campaigns need consistent, recognizable visual assets.",
+      "You need video without managing the full production yourself.",
+    ],
+    deliverables: [
+      "Creative direction, visual concept and agreed script or storyboard",
+      "Design, production and editing for agreed formats",
+      "Review rounds, approved exports and agreed usage rights",
+    ],
+    projects: [
+      "Cinematic book trailers and teasers",
+      "Social media ads and short-form videos",
+      "Brand identity and campaign graphics",
+      "Product and service explainer videos",
+    ],
+    scope: "The creative brief, duration, format, source materials, usage rights and revision rounds determine scope. Production methods, including AI-assisted production where appropriate, are agreed before work begins.",
+    faqs: [
+      { q: "Can you work with our existing brand?", a: "Yes. Share your brand guidelines, approved assets and intended audience so we can match the creative direction." },
+      { q: "Do you create book trailers?", a: "Yes. We can scope cinematic teasers and trailers around approved excerpts and book materials." },
     ],
   },
 ];

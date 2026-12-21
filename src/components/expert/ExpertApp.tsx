@@ -45,6 +45,7 @@ import "@/components/academy/academy.css";
 import "@/components/admin/admin-workspace.css";
 
 type Tab =
+  | "website"
   | "dashboard"
   | "profile"
   | "portfolio"
@@ -56,6 +57,7 @@ type Tab =
 type NavItem = { id: Tab; label: string; icon: LucideIcon; description: string };
 
 const CORE: NavItem[] = [
+  { id: "website", label: "My website", icon: LayoutDashboard, description: "Design, preview and publish your personal website." },
   {
     id: "dashboard",
     label: "Dashboard",
@@ -284,6 +286,13 @@ export function ExpertApp() {
             <NoAccess tool={current.id} label={current.label} guest={guest} />
           ) : current.id === "dashboard" ? (
             <ExpertDashboard onNavigate={navigate} />
+          ) : current.id === "website" ? (
+            <section style={{padding:24}}>
+              <h2>Build your professional website</h2>
+              <p>Customize your template, brand, content, and personal address. Preview your changes before publishing.</p>
+              <a className="admin-button" href="/expert/website-builder">Open website builder</a>
+              <button className="admin-button" onClick={() => navigate("portfolio")}>Manage portfolio & testimonials</button>
+            </section>
           ) : current.id === "profile" ? (
             <ExpertProfileEditor />
           ) : current.id === "leads" ? (

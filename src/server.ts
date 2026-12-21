@@ -84,6 +84,9 @@ function withCachePolicy(request: Request, response: Response): Response {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const { expertSiteTarget, handleExpertSite } = await import("./lib/expert-site.server");
+      const target = expertSiteTarget(new URL(request.url));
+      if (target) return handleExpertSite(request, target);
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return withCachePolicy(request, await normalizeCatastrophicSsrResponse(response));

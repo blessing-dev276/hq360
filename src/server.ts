@@ -87,6 +87,10 @@ export default {
       const { expertSiteTarget, handleExpertSite } = await import("./lib/expert-site.server");
       const target = expertSiteTarget(new URL(request.url));
       if (target) return handleExpertSite(request, target);
+      if (new URL(request.url).pathname === "/expert/website-builder") {
+        const { handleExpertBuilder } = await import("./lib/expert-builder.server");
+        return handleExpertBuilder(request);
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return withCachePolicy(request, await normalizeCatastrophicSsrResponse(response));

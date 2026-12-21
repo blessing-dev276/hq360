@@ -82,7 +82,7 @@ export function ExpertGate({ children }: { children: ReactNode }) {
   return (
     <AuthShell
       audience="experts"
-      description="Access Scouting with your approved HQ360 expert account. Audit is coming soon."
+      description="Sign in to build and manage your personal website with your approved HQ360 expert account."
     >
       {state === "checking" ? (
         <GlassLoading label="Opening your workspace…" />

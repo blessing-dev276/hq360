@@ -61,32 +61,6 @@ export function HomeShowcase() {
             <ArrowUpRight className="home-showcase-image-link-arrow" size={19} aria-hidden="true" />
           </a>
         </div>
-        <div className="home-showcase-services" id="services">
-          <div className="home-showcase-services-label">
-            <span>WHAT WE DO</span>
-            <Link to="/services">
-              All services <ArrowUpRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="home-showcase-service-list">
-            {CORE_SERVICES.map((service, index) => (
-              <Link
-                key={service.slug}
-                to="/services/$slug"
-                params={{ slug: service.slug }}
-                className="home-showcase-service"
-              >
-                <span className="home-showcase-service-number">0{index + 1}</span>
-                <strong>{service.name}</strong>
-                <span className="home-showcase-service-detail">{service.description}</span>
-                {index === 0 && <img src={officeImage} alt="" aria-hidden="true" />}
-                <span className="home-showcase-service-arrow">
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
       </div>
       <div className="home-showcase-editorial">
         <p className="home-showcase-editorial-label">

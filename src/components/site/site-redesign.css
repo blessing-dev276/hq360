@@ -571,18 +571,6 @@
 .hqd-site footer .border-white\/10,
 .hqd-site footer .border-white\/15 { border-color: #cfc3b7; }
 .hqd-site footer .font-display { color: #1c1b1a; }
-.hqd-site .home-showcase-services {
-  background: #eae5ed;
-  color: #24222b;
-}
-.hqd-site .home-showcase-services-label,
-.hqd-site .home-showcase-service-number { color: #686174; }
-.hqd-site .home-showcase-services-label a { color: #4f3b65; }
-.hqd-site .home-showcase-service { color: #24222b; border-color: #24222b25; }
-.hqd-site .home-showcase-service:hover { background: #ffffff80; color: #b94310; }
-.hqd-site .home-showcase-service-detail { color: #686174; }
-.hqd-site .home-showcase-service-arrow { border-color: #24222b50; }
-
 .hqd.hqd-site .hqd-cta {
   background: radial-gradient(90% 120% at 100% 0%, #ffb36855, transparent 55%), #eae3da;
   color: #1c1b1a;

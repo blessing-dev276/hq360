@@ -80,7 +80,7 @@ export function CoreServicePage({
   const authorSlugs =
     service.slug === "writing-editing"
       ? ["book-writing-editing", "book-formatting-publishing"]
-      : service.slug === "website-development"
+      : service.slug === "development"
         ? ["author-websites-email"]
         : [];
   return (

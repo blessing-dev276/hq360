@@ -62,7 +62,9 @@ export const proofServiceLabel = (slug: string) =>
   }[slug] ??
   "Project work";
 const aliases: Record<string, string> = {
-  "websites-funnels": "website-development",
+  "websites-funnels": "development",
+  "website-development": "development",
+  "mobile-app-development": "development",
   "crm-automation": "automation-crm",
   "writing-translation": "writing-editing",
   "brand-creative": "creative-video",

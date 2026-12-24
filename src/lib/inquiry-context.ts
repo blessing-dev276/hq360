@@ -1,14 +1,20 @@
-import { AUDIENCES, CORE_SERVICES, getAudience, getCoreService } from "@/data/agency";
+import {
+  AUDIENCES,
+  CORE_SERVICES,
+  getAudience,
+  getCoreService,
+  SERVICE_REDIRECTS,
+} from "@/data/agency";
 import { AUTHOR_OFFERS } from "@/data/author-offers";
 export const INQUIRY_SERVICES = [...CORE_SERVICES, ...AUTHOR_OFFERS];
 export function readInquiryContext(search: Record<string, unknown>) {
   const audience =
     typeof search.audience === "string" && getAudience(search.audience) ? search.audience : "";
-  const service =
-    typeof search.service === "string" &&
-    INQUIRY_SERVICES.some((item) => item.slug === search.service)
-      ? search.service
-      : "";
+  const requestedService = typeof search.service === "string" ? search.service : "";
+  const canonicalService = SERVICE_REDIRECTS[requestedService] ?? requestedService;
+  const service = INQUIRY_SERVICES.some((item) => item.slug === canonicalService)
+    ? canonicalService
+    : "";
   const from =
     typeof search.from === "string" &&
     /^\/(?:[a-z0-9-]+\/?)*$/.test(search.from) &&

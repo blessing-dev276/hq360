@@ -12,30 +12,33 @@ export type CoreService = {
 };
 export const CORE_SERVICES: CoreService[] = [
   {
-    slug: "website-development",
-    name: "Website Development",
-    description: "Business websites, landing pages and online experiences designed to turn visits into enquiries.",
+    slug: "development",
+    name: "Development",
+    description:
+      "Websites, landing pages and mobile apps designed and built around the way people use them.",
     audience:
-      "For businesses explaining their services, creators presenting their work and agencies delivering a client website.",
+      "For businesses, creators and agencies building a website, mobile app or connected digital product.",
     problems: [
-      "Your services are difficult to understand or find on mobile.",
-      "Inquiries arrive without the details needed to respond.",
-      "Your team cannot easily update the site.",
+      "Your website is difficult to use or update.",
+      "A repeated customer or team workflow needs a better digital experience.",
+      "Your website or app idea needs a clear first release.",
     ],
     deliverables: [
-      "Page structure and responsive layouts",
-      "Agreed pages and content integration",
-      "Contact, quote or booking forms connected to the agreed destination",
-      "Accessibility and device checks, launch preparation and editing handover",
+      "Website development, from landing pages to full business sites",
+      "App development for agreed features and target platforms",
+      "Agreed forms, API and backend integrations",
+      "Device testing, launch preparation and technical handover",
     ],
     projects: [
       "Service business website",
       "Creator or author portfolio",
       "Campaign landing page",
       "Website redesign",
+      "Customer or internal mobile app",
+      "Focused first version of a digital product",
     ],
     scope:
-      "Page count, content readiness, design requirements, integrations and the amount of existing content to migrate determine the scope. Hosting, booking subscriptions and ongoing maintenance are agreed separately.",
+      "Platform, page and feature count, content readiness, integrations, data needs and release requirements determine scope. Hosting, third-party subscriptions and ongoing maintenance are agreed separately.",
     faqs: [
       {
         q: "Can you improve an existing website?",
@@ -49,35 +52,6 @@ export const CORE_SERVICES: CoreService[] = [
         q: "Who supplies the words and images?",
         a: "You can supply approved content, or include writing and content preparation in the scope. Image licensing and ownership are agreed before use.",
       },
-    ],
-  },
-  {
-    slug: "mobile-app-development",
-    name: "Mobile App Development",
-    description:
-      "Mobile and web applications that turn your idea into a useful, working product.",
-    audience:
-      "For businesses with a recurring mobile workflow and agencies needing support to deliver an app.",
-    problems: [
-      "A repeated task is awkward to complete in the current tools.",
-      "The app idea needs a clear first release.",
-      "Design, data and third-party connections need to work together.",
-    ],
-    deliverables: [
-      "User journeys and an agreed feature specification",
-      "Screen designs and implementation for agreed target platforms",
-      "Agreed API or backend connections",
-      "Testing on agreed devices, release preparation and technical handover",
-    ],
-    projects: [
-      "Customer account app",
-      "Internal field workflow",
-      "Companion to an existing service",
-      "A focused first version of a product",
-    ],
-    scope:
-      "Target platforms, feature count, account roles, offline needs, data handling, integrations and release requirements determine effort. We review technical feasibility first; app-store approval and third-party platform decisions are outside our control.",
-    faqs: [
       {
         q: "Does my business need an app?",
         a: "Not necessarily. A responsive website or an existing tool may solve the problem more simply. We assess the frequency and complexity of the task before proposing an app.",
@@ -222,8 +196,10 @@ export const CORE_SERVICES: CoreService[] = [
   {
     slug: "creative-video",
     name: "Creative & Video Production",
-    description: "Brand visuals, campaign creative and cinematic or short-form video built around your audience.",
-    audience: "For businesses, creators, authors and agencies that need distinctive design and video content.",
+    description:
+      "Brand visuals, campaign creative and cinematic or short-form video built around your audience.",
+    audience:
+      "For businesses, creators, authors and agencies that need distinctive design and video content.",
     problems: [
       "Your message is hard to communicate with text alone.",
       "Your campaigns need consistent, recognizable visual assets.",
@@ -240,17 +216,26 @@ export const CORE_SERVICES: CoreService[] = [
       "Brand identity and campaign graphics",
       "Product and service explainer videos",
     ],
-    scope: "The creative brief, duration, format, source materials, usage rights and revision rounds determine scope. Production methods, including AI-assisted production where appropriate, are agreed before work begins.",
+    scope:
+      "The creative brief, duration, format, source materials, usage rights and revision rounds determine scope. Production methods, including AI-assisted production where appropriate, are agreed before work begins.",
     faqs: [
-      { q: "Can you work with our existing brand?", a: "Yes. Share your brand guidelines, approved assets and intended audience so we can match the creative direction." },
-      { q: "Do you create book trailers?", a: "Yes. We can scope cinematic teasers and trailers around approved excerpts and book materials." },
+      {
+        q: "Can you work with our existing brand?",
+        a: "Yes. Share your brand guidelines, approved assets and intended audience so we can match the creative direction.",
+      },
+      {
+        q: "Do you create book trailers?",
+        a: "Yes. We can scope cinematic teasers and trailers around approved excerpts and book materials.",
+      },
     ],
   },
 ];
 export const getCoreService = (slug: string) =>
   CORE_SERVICES.find((service) => service.slug === slug);
 export const SERVICE_REDIRECTS: Record<string, string> = {
-  "websites-funnels": "website-development",
+  "websites-funnels": "development",
+  "website-development": "development",
+  "mobile-app-development": "development",
   "crm-automation": "automation-crm",
   "writing-translation": "writing-editing",
   "translation-localization": "writing-editing",
@@ -298,7 +283,7 @@ export const AUDIENCES: Audience[] = [
       {
         title: "Creator portfolio",
         body: "A mobile-friendly website with organised examples and a clear brand contact route.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "Media kit and offers",
@@ -308,7 +293,7 @@ export const AUDIENCES: Audience[] = [
       {
         title: "Video editing and branding",
         body: "Edit supplied footage and prepare consistent visual assets for your portfolio, with formats and usage agreed in the brief.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "Brand inquiry workflow",
@@ -337,7 +322,7 @@ export const AUDIENCES: Audience[] = [
       },
     ],
     proofSlugs: ["creators", "ugc-creators"],
-    defaultServices: ["website-development"],
+    defaultServices: ["development"],
   },
   {
     slug: "agencies",
@@ -355,7 +340,7 @@ export const AUDIENCES: Audience[] = [
       {
         title: "Website and app delivery",
         body: "Implement agreed designs or develop a defined build, with milestones and technical responsibilities set up front.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "CRM and workflow implementation",
@@ -370,7 +355,7 @@ export const AUDIENCES: Audience[] = [
       {
         title: "Ongoing delivery capacity",
         body: "Agree the types of work, availability, review cadence and handover expectations for repeat projects.",
-        service: "mobile-app-development",
+        service: "development",
       },
     ],
     process: [
@@ -394,7 +379,7 @@ export const AUDIENCES: Audience[] = [
       },
     ],
     proofSlugs: ["agencies"],
-    defaultServices: ["website-development"],
+    defaultServices: ["development"],
   },
   {
     slug: "cleaning-businesses",
@@ -412,12 +397,12 @@ export const AUDIENCES: Audience[] = [
       {
         title: "Service-area website",
         body: "Present your coverage, cleaning services and customer preparation information clearly.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "Quote and estimate requests",
         body: "Collect property type, location, size and job requirements before a quote or site visit.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "Appropriate scheduling",
@@ -451,7 +436,7 @@ export const AUDIENCES: Audience[] = [
       },
     ],
     proofSlugs: ["cleaning-businesses"],
-    defaultServices: ["website-development", "automation-crm"],
+    defaultServices: ["development", "automation-crm"],
   },
   {
     slug: "appointment-based-businesses",
@@ -469,7 +454,7 @@ export const AUDIENCES: Audience[] = [
       {
         title: "Booking website",
         body: "Explain appointment types, duration, preparation and the route to choose a suitable slot.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "Availability and scheduling",
@@ -508,7 +493,7 @@ export const AUDIENCES: Audience[] = [
       },
     ],
     proofSlugs: ["appointment-based-businesses"],
-    defaultServices: ["website-development", "automation-crm"],
+    defaultServices: ["development", "automation-crm"],
   },
   {
     slug: "local-businesses",
@@ -526,12 +511,12 @@ export const AUDIENCES: Audience[] = [
       {
         title: "Business website",
         body: "Present services, location or coverage, opening hours and clear contact options.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "Lead and quote capture",
         body: "Collect the details your team needs to respond, with routing and ownership agreed.",
-        service: "website-development",
+        service: "development",
       },
       {
         title: "Local visibility foundations",
@@ -565,7 +550,7 @@ export const AUDIENCES: Audience[] = [
       },
     ],
     proofSlugs: ["local-business", "local-businesses"],
-    defaultServices: ["website-development"],
+    defaultServices: ["development"],
   },
 ];
 export const getAudience = (slug: string) => AUDIENCES.find((audience) => audience.slug === slug);

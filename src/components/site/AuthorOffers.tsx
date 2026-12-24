@@ -54,8 +54,7 @@ export function AuthorOfferPage({ offer }: { offer: AuthorOffer }) {
           <Link
             to="/services/$slug"
             params={{
-              slug:
-                offer.slug === "author-websites-email" ? "website-development" : "writing-editing",
+              slug: offer.slug === "author-websites-email" ? "development" : "writing-editing",
             }}
             className="underline"
           >

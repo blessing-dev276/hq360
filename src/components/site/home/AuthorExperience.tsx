@@ -6,23 +6,18 @@ import { PortfolioStrip } from "../PortfolioStrip";
 import { TestimonialStrip } from "../TestimonialStrip";
 import { TeamShowcase } from "../TeamShowcase";
 import { ProjectInquiryForm } from "../ProjectInquiryForm";
-import { MarketingHero } from "../MarketingHero";
+import { AgencyDetailHero } from "../AgencyDetailHero";
 export function AuthorExperience() {
   return (
     <>
-      <MarketingHero
-        eyebrow="HQ360 / Authors & Publishers"
-        title={
-          <>
-            Bring your book to life.
-            <br />
-            Help readers find it.
-          </>
-        }
+      <AgencyDetailHero
+        kind="Who we help"
+        title="Authors & Publishers"
         description="From your first draft to your next reader, we help you develop your book, prepare for publication and build an author platform."
+        tags={["Writing & editing", "Publishing support", "Author platforms"]}
+        imageIndex={2}
         primary={{ label: "Start an author project", href: "#start-project" }}
         secondary={{ label: "Free visibility check", href: "/tools/author-visibility-audit" }}
-        highlights={["Writing & editing", "Publishing support", "Author platforms"]}
       />
       <Section>
         <SectionHeader
@@ -53,7 +48,7 @@ export function AuthorExperience() {
         </div>
         <p className="my-7 max-w-2xl text-muted-foreground">
           Need a deeper review? A Detailed Author Visibility Report adds researched evidence and a
-          prioritised roadmap, subject to human review. We agree scope and pricing separately.
+          prioritised roadmap, subject to human review. We agree the scope separately.
         </p>
         <ButtonLink to="/tools/author-visibility-audit">Request your free check</ButtonLink>
       </Section>
@@ -64,7 +59,7 @@ export function AuthorExperience() {
             ["01 / Inquiry", "Tell us about your book, your readers and what you need next."],
             [
               "02 / Scope",
-              "We review your needs and agree the deliverables, schedule and price in a proposal.",
+              "We review your needs and agree the deliverables and schedule in a proposal.",
             ],
             [
               "03 / Delivery",

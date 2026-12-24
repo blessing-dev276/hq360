@@ -1,0 +1,187 @@
+.agency-detail-hero {
+  max-width: 94rem;
+  margin: 0 auto 3rem;
+  padding: 0 var(--hqd-gutter, clamp(1rem, 4vw, 3rem));
+}
+.agency-detail-heading {
+  background: #f5f2ed;
+  color: #111416;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.2rem, 4vw, 4rem) clamp(2rem, 4vw, 4rem);
+}
+.agency-detail-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+}
+.agency-detail-heading h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 10vw, 9.8rem);
+  line-height: 0.83;
+  font-weight: 700;
+  letter-spacing: -0.085em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  margin: clamp(2rem, 4vw, 4rem) 0 0;
+  max-width: 100%;
+  background: linear-gradient(
+    105deg,
+    #111416 4%,
+    #a92e00 30%,
+    #ff5a00 52%,
+    #111416 70%,
+    #ff5a00 87%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.agency-detail-visual {
+  position: relative;
+  min-height: clamp(27rem, 45vw, 42rem);
+  overflow: hidden;
+  background: radial-gradient(circle at 54% 45%, #ff8c2d, #dd3d00 50%, #4b1405 100%);
+  color: white;
+}
+.agency-detail-visual > img {
+  position: absolute;
+  height: 112%;
+  max-width: none;
+  width: auto;
+  left: 50%;
+  bottom: -18%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  mix-blend-mode: luminosity;
+  filter: contrast(1.13);
+}
+.agency-detail-visual-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #270c08b8, transparent 35%, transparent 70%, #270c08b8),
+    linear-gradient(0deg, #1e0809bd, transparent 45%);
+}
+.agency-detail-visual-top,
+.agency-detail-visual-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.3rem, 3vw, 3rem);
+}
+.agency-detail-visual-top {
+  text-transform: uppercase;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.agency-detail-visual-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  align-items: end;
+}
+.agency-detail-copy {
+  max-width: 25rem;
+}
+.agency-detail-copy p {
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.agency-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+.agency-detail-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.agency-detail-action-primary {
+  background: #f5f2ed;
+  color: #111416;
+}
+.agency-detail-action-secondary {
+  border: 1px solid #ffffff8c;
+  color: white;
+}
+.agency-detail-tags {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 21rem;
+}
+.agency-detail-tags span {
+  border: 1px solid #ffffff8c;
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.7rem;
+  background: #20121156;
+  backdrop-filter: blur(5px);
+}
+.agency-detail-strip {
+  display: flex;
+  overflow-x: auto;
+  background: #f5f2ed;
+  color: #333;
+  border-bottom: 1px solid #ddd6cb;
+}
+.agency-detail-strip span {
+  flex: 1 0 auto;
+  text-align: center;
+  padding: 1rem 1.2rem;
+  border-right: 1px solid #ddd6cb;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.7rem;
+}
+.agency-detail-strip i {
+  display: inline-block;
+  width: 0.3rem;
+  height: 0.3rem;
+  background: #ff5a00;
+  transform: rotate(45deg);
+  vertical-align: middle;
+  margin-right: 0.7rem;
+}
+@media (max-width: 700px) {
+  .agency-detail-hero {
+    padding-inline: 0.6rem;
+  }
+  .agency-detail-heading h1 {
+    font-size: clamp(3rem, 13vw, 6rem);
+  }
+  .agency-detail-visual {
+    min-height: 36rem;
+  }
+  .agency-detail-visual > img {
+    height: 80%;
+    bottom: 12%;
+  }
+  .agency-detail-visual-bottom {
+    display: block;
+  }
+  .agency-detail-tags {
+    margin-top: 1rem;
+    justify-content: flex-start;
+  }
+  .agency-detail-visual-top span:last-child {
+    display: none;
+  }
+}

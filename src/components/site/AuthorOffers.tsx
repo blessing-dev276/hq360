@@ -3,7 +3,7 @@ import { AUTHOR_OFFERS, type AuthorOffer } from "@/data/author-offers";
 import { Section, SectionHeader, ButtonLink } from "./Primitives";
 import { ProjectInquiryForm } from "./ProjectInquiryForm";
 import { TestimonialStrip } from "./TestimonialStrip";
-import { MarketingHero } from "./MarketingHero";
+import { AgencyDetailHero } from "./AgencyDetailHero";
 export function AuthorOffers() {
   return (
     <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -28,17 +28,14 @@ export function AuthorOffers() {
 export function AuthorOfferPage({ offer }: { offer: AuthorOffer }) {
   return (
     <>
-      <MarketingHero
-        eyebrow="For authors & publishers"
+      <AgencyDetailHero
+        kind="Service"
         title={offer.name}
         description={offer.description}
+        tags={offer.deliverables.slice(0, 4)}
+        imageIndex={AUTHOR_OFFERS.findIndex((item) => item.slug === offer.slug)}
         primary={{ label: "Discuss your project", href: "#author-inquiry" }}
         secondary={{ label: "Explore the service", href: "#service-details" }}
-        highlights={[
-          "Support for your next chapter",
-          "An agreed scope",
-          "Your voice, thoughtfully shaped",
-        ]}
       />
       <Section id="service-details" className="scroll-mt-28">
         <h2 className="text-2xl">What we can help you deliver</h2>
@@ -48,9 +45,8 @@ export function AuthorOfferPage({ offer }: { offer: AuthorOffer }) {
           ))}
         </ul>
         <p className="my-8 max-w-2xl text-muted-foreground">
-          We review your material before agreeing deliverables, revisions, timing and price in a
-          proposal. Publishing decisions and sales outcomes depend on factors beyond the scope of
-          our work.
+          We review your material before agreeing deliverables, revisions and timing in a proposal.
+          Publishing decisions and sales outcomes depend on factors beyond the scope of our work.
         </p>
         <ButtonLink href="#author-inquiry">Discuss your project</ButtonLink>
         <p className="mt-5 text-sm">

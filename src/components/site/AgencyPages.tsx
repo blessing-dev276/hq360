@@ -9,61 +9,13 @@ import {
   type CoreService,
 } from "@/data/agency";
 import { AUTHOR_OFFERS } from "@/data/author-offers";
-import { PLANS } from "@/data/pricing";
 import { Section, SectionHeader, ButtonLink } from "./Primitives";
 import { ProjectInquiryForm } from "./ProjectInquiryForm";
 import { FaqSection } from "./FaqSection";
 import { ExpertVoices } from "./ExpertVoices";
 import { AgencyWork } from "./AgencyWork";
-import { MarketingHero } from "./MarketingHero";
+import { AgencyDetailHero } from "./AgencyDetailHero";
 
-/** Starting price per service, where one of the /pricing packages covers it.
- *  Mobile apps, writing/translation and digital marketing are scoped and
- *  quoted individually, matching PRICING_NOTES on /pricing. */
-const SERVICE_PRICE: Record<string, string> = {
-  "website-development": PLANS[0]!.price,
-  "automation-crm": PLANS[1]!.price,
-};
-
-/** The /pricing package that best fits each audience's typical project. */
-const AUDIENCE_PLAN: Record<string, string> = {
-  authors: "Author",
-  "ugc-creators": "Starter",
-  agencies: "Growth",
-  "cleaning-businesses": "Growth",
-  "appointment-based-businesses": "Growth",
-  "local-businesses": "Starter",
-};
-
-function PriceCallout({
-  label,
-  price,
-  cadence,
-  note,
-}: {
-  label: string;
-  price: string;
-  cadence?: string;
-  note: string;
-}) {
-  return (
-    <div className="mt-8 flex flex-wrap items-center gap-5 rounded-2xl border border-border bg-card p-6">
-      <div>
-        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          {label}
-        </p>
-        <p className="mt-1 text-3xl">
-          {price}
-          {cadence ? <span className="text-base text-muted-foreground"> /{cadence}</span> : null}
-        </p>
-        <p className="mt-1 text-sm text-muted-foreground">{note}</p>
-      </div>
-      <ButtonLink to="/contact" variant="secondary" className="ml-auto">
-        Request a quote
-      </ButtonLink>
-    </div>
-  );
-}
 export function AudienceLinks() {
   return (
     <div className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -133,17 +85,14 @@ export function CoreServicePage({
         : [];
   return (
     <>
-      <MarketingHero
-        eyebrow="HQ360 / Services"
+      <AgencyDetailHero
+        kind="Service"
         title={service.name}
         description={service.description}
+        tags={service.deliverables.slice(0, 4)}
+        imageIndex={CORE_SERVICES.findIndex((item) => item.slug === service.slug)}
         primary={{ label: "Discuss your project", href: "#project-inquiry" }}
         secondary={{ label: "Explore the service", href: "#service-details" }}
-        highlights={[
-          "A clear project scope",
-          "A dedicated project lead",
-          "Built around your business",
-        ]}
       />
       <Section id="service-details" className="scroll-mt-28">
         <p className="mb-10 max-w-2xl text-muted-foreground">{service.audience}</p>
@@ -173,19 +122,6 @@ export function CoreServicePage({
           <h2 className="text-2xl">Common project types</h2>
           <p className="mt-4 text-muted-foreground">{service.projects.join(" · ")}</p>
         </div>
-        {SERVICE_PRICE[service.slug] ? (
-          <PriceCallout
-            label="Starting from"
-            price={SERVICE_PRICE[service.slug]!}
-            note="One-time, with a written scope before any work begins."
-          />
-        ) : (
-          <PriceCallout
-            label="Pricing"
-            price="Custom quote"
-            note="Scoped and priced after a short brief — no fixed package covers this service."
-          />
-        )}
       </Section>
       <Section tone="raised">
         <SectionHeader
@@ -199,7 +135,7 @@ export function CoreServicePage({
         <SectionHeader title="How delivery works" />
         <AgencyProcess />
         <div className="mt-12 max-w-3xl">
-          <h2 className="text-2xl">What determines scope and price</h2>
+          <h2 className="text-2xl">What determines the scope</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">{service.scope}</p>
         </div>
       </Section>
@@ -245,13 +181,14 @@ export function CoreServicePage({
 export function AudiencePage({ audience }: { audience: Audience }) {
   return (
     <>
-      <MarketingHero
-        eyebrow={`HQ360 / ${audience.name}`}
-        title={audience.headline}
+      <AgencyDetailHero
+        kind="Who we help"
+        title={audience.name}
         description={audience.intro}
+        tags={audience.solutions.map((solution) => solution.title).slice(0, 4)}
+        imageIndex={AUDIENCES.findIndex((item) => item.slug === audience.slug)}
         primary={{ label: "Start a project", href: "#project-inquiry" }}
         secondary={{ label: "How we can help", href: "#audience-details" }}
-        highlights={["Built for your business", "One connected team", "A clear plan from day one"]}
       />
       <Section id="audience-details" className="scroll-mt-28">
         <SectionHeader title="Does this sound familiar?" />
@@ -282,17 +219,6 @@ export function AudiencePage({ audience }: { audience: Audience }) {
             </div>
           ))}
         </div>
-        {(() => {
-          const planName = AUDIENCE_PLAN[audience.slug];
-          const plan = PLANS.find((p) => p.name === planName);
-          return plan ? (
-            <PriceCallout
-              label={`Recommended package for ${audience.name.toLowerCase()}`}
-              price={plan.price}
-              note={plan.note}
-            />
-          ) : null;
-        })()}
       </Section>
       <Section tone="raised">
         <SectionHeader title="Relevant published work" />

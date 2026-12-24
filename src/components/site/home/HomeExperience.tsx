@@ -10,7 +10,6 @@ import { Eyebrow, Grain, Num, PersonCard, Pill } from "../hqd/Hqd";
 import { HomeShowcase } from "./HomeShowcase";
 import { AgencyWork } from "../AgencyWork";
 import { ExpertVoices } from "../ExpertVoices";
-import { Packages } from "../hqd/Packages";
 
 export function HomeExperience() {
   const directory = useExpertDirectory();
@@ -133,12 +132,6 @@ export function HomeExperience() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="hqd-section" style={{ paddingTop: 0 }}>
-        <div className="hqd-wrap">
-          <Packages consultFirst />
         </div>
       </section>
 

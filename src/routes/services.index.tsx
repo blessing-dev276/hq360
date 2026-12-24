@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Section } from "@/components/site/Primitives";
 import { MarketingHero } from "@/components/site/MarketingHero";
 import { ServiceLinks } from "@/components/site/AgencyPages";
-import { Packages } from "@/components/site/hqd/Packages";
 import { CtaBand } from "@/components/site/CtaBand";
 import { buildSeo } from "@/lib/seo";
 export const Route = createFileRoute("/services/")({
@@ -25,9 +24,6 @@ export const Route = createFileRoute("/services/")({
       />
       <Section id="services" className="scroll-mt-28">
         <ServiceLinks />
-      </Section>
-      <Section tone="raised">
-        <Packages />
       </Section>
       <CtaBand
         title="Not sure where to start?"

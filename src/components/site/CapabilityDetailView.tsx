@@ -3,7 +3,7 @@ import type { Capability } from "@/data/capabilities";
 import { CAPABILITIES } from "@/data/capabilities";
 import { INDUSTRIES } from "@/data/industries";
 import { Section, SectionHeader } from "@/components/site/Primitives";
-import { MarketingHero } from "@/components/site/MarketingHero";
+import { AgencyDetailHero } from "@/components/site/AgencyDetailHero";
 import { inquiryHref } from "@/lib/inquiry-context";
 import { OutcomeCards } from "@/components/site/OutcomeCards";
 import { ProcessTimeline } from "@/components/site/ProcessTimeline";
@@ -24,16 +24,17 @@ export function CapabilityDetailView({ capability }: { capability: Capability })
 
   return (
     <>
-      <MarketingHero
-        eyebrow="HQ360 / Services"
+      <AgencyDetailHero
+        kind="Service"
         title={capability.name}
         description={capability.tagline}
+        tags={capability.services.map((service) => service.title).slice(0, 4)}
+        imageIndex={CAPABILITIES.findIndex((item) => item.slug === capability.slug)}
         primary={{
           label: "Start a project",
           href: inquiryHref({ from: `/services/${capability.slug}` }),
         }}
         secondary={{ label: "Explore the service", href: "#service-details" }}
-        highlights={["Strategy through delivery", "One connected team", "A clear project scope"]}
       />
 
       <Section id="service-details" tone="raised" className="scroll-mt-28">

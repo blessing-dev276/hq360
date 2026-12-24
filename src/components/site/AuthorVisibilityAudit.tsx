@@ -482,7 +482,7 @@ export function AuthorVisibilityAudit() {
         <SectionHeader
           eyebrow="Go deeper"
           title="Detailed Author Visibility Report"
-          intro="For authors who need a researched roadmap: evidence sources, verified findings, visible uncertainties and prioritised actions, reviewed by a person before delivery. Ask us about scope and pricing; it can also form part of a marketing engagement."
+          intro="For authors who need a researched roadmap: evidence sources, verified findings, visible uncertainties and prioritised actions, reviewed by a person before delivery. Ask us about the scope; it can also form part of a marketing engagement."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {[

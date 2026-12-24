@@ -232,3 +232,33 @@
     margin-bottom: 1rem;
   }
 }
+
+/* Match the public canvas and workspace when the panel uses its light theme. */
+html[data-panel-theme="light"] .hq-auth {
+  background: #f0eff4;
+  color: #24222b;
+  color-scheme: light;
+}
+html[data-panel-theme="light"] .hq-auth-header img { filter: none; }
+html[data-panel-theme="light"] .hq-auth-back { color: #4f4a58; }
+html[data-panel-theme="light"] .hq-auth-intro::before {
+  background: radial-gradient(ellipse closest-side at 35% 50%, #7055b81a, transparent 100%);
+}
+html[data-panel-theme="light"] .hq-auth-intro > p:last-of-type,
+html[data-panel-theme="light"] .hq-auth-description,
+html[data-panel-theme="light"] .hq-auth-account,
+html[data-panel-theme="light"] .hq-auth-footer,
+html[data-panel-theme="light"] .hq-auth-signature span { color: #686471; }
+html[data-panel-theme="light"] .hq-auth-signature { border-color: #24222b26; }
+html[data-panel-theme="light"] .hq-auth-card {
+  background: #fffdf9;
+  border-color: #24222b1f;
+  box-shadow: 0 24px 70px #24222b15;
+}
+html[data-panel-theme="light"] .hq-auth input {
+  background: #f0eff4;
+  color: #24222b;
+  border-color: #24222b30;
+}
+html[data-panel-theme="light"] .hq-auth-notice { background: #7055b812; color: #4f4a58; }
+html[data-panel-theme="light"] .hq-auth [role="alert"] { color: #a13d24; }

@@ -1830,7 +1830,7 @@
 /* <html data-panel-theme="light"> is set by PanelThemeToggle (follows the OS by default). */
 html[data-panel-theme="light"] .admin-workspace,
 html[data-panel-theme="light"] .admin-dialog {
-  --background: #f6f4f0;
+  --background: #f0eff4;
   --card: #ffffff;
   --surface-2: #ffffff;
   --ink-rgb: 17 20 22;
@@ -1848,9 +1848,7 @@ html[data-panel-theme="light"] .admin-dialog {
   color-scheme: light;
 }
 html[data-panel-theme="light"] .admin-workspace {
-  background:
-    radial-gradient(52rem 26rem at 88% -8%, rgb(255 90 0 / 0.08), transparent 70%),
-    var(--background);
+  background: var(--background);
 }
 html[data-panel-theme="light"] .admin-wordmark img {
   filter: none;

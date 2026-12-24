@@ -5,7 +5,7 @@ type Choice = "system" | "light" | "dark";
 const KEY = "hq360-panel-theme";
 
 /** Sets <html data-panel-theme> for the Admin/Expert panels. Runs inline before paint too. */
-export const PANEL_THEME_SCRIPT = `try{var c=localStorage.getItem("${KEY}")||"system";var d=c==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):c;document.documentElement.setAttribute("data-panel-theme",d)}catch(e){}`;
+export const PANEL_THEME_SCRIPT = `try{var c=localStorage.getItem("${KEY}")||"light";var d=c==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):c;document.documentElement.setAttribute("data-panel-theme",d)}catch(e){}`;
 
 function apply(choice: Choice) {
   const theme =
@@ -20,9 +20,9 @@ function apply(choice: Choice) {
 export type PanelTheme = Choice;
 export function readPanelTheme(): Choice {
   try {
-    return (localStorage.getItem(KEY) as Choice) || "system";
+    return (localStorage.getItem(KEY) as Choice) || "light";
   } catch {
-    return "system";
+    return "light";
   }
 }
 export function setPanelTheme(choice: Choice) {
@@ -42,14 +42,14 @@ const LABEL: Record<Choice, string> = {
 };
 
 export function PanelThemeToggle() {
-  const [choice, setChoice] = useState<Choice>("system");
+  const [choice, setChoice] = useState<Choice>("light");
 
   useEffect(() => {
-    let saved: Choice = "system";
+    let saved: Choice = "light";
     try {
-      saved = (localStorage.getItem(KEY) as Choice) || "system";
+      saved = (localStorage.getItem(KEY) as Choice) || "light";
     } catch {
-      // Storage blocked (private mode): fall back to the system theme.
+      // Storage blocked (private mode): fall back to the light theme.
     }
     setChoice(saved);
     apply(saved);

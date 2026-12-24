@@ -3,7 +3,7 @@
 .ep-hero h1,.ep-section h2,.ep-cta h2{font-family:var(--font-display,'Space Grotesk',Inter,sans-serif)}.ep-templates article,.ep-steps article{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-radius:20px}.ep-nav .ep-button:hover,.ep-actions .ep-button:hover,.ep-cta .ep-button:hover{filter:brightness(1.1)}.ep-cta{background:radial-gradient(ellipse at center,rgba(255,90,0,.13),transparent 75%),#111416}
 
 /* Public expert website landing page shares the light studio palette. */
-.ep-platform{background:#f5f2ed;color:#1c1b1a}
+.ep-platform{background:#f0eff4;color:#1c1b1a}
 .ep-nav,.ep-section{border-color:#d8cec4}
 .ep-kicker,.ep-hero h1 em{color:#c2470c}
 .ep-lead,.ep-domain,.ep-section-head p,.ep-templates p,.ep-steps p,.ep-footer{color:#655d55}

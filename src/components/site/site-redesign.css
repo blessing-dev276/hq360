@@ -1,6 +1,6 @@
 /* Public agency surfaces. Private dashboards retain their own shells. */
 .hqd-site {
-  --studio-cream: #f5f2ed;
+  --studio-cream: #f0eff4;
   --studio-ink: #111416;
   --studio-orange: #ff5a00;
 }
@@ -76,7 +76,7 @@
   padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem) 0;
   border: 0;
   border-radius: 0;
-  background: #f5f2ed;
+  background: #f0eff4;
   color: #111416;
   text-align: left;
 }
@@ -177,7 +177,7 @@
   gap: 1rem;
   margin: 0 calc(-1 * clamp(1.5rem, 5vw, 5rem));
   padding: 1rem clamp(1.5rem, 5vw, 5rem);
-  background: #f5f2ed;
+  background: #f0eff4;
   border-bottom: 1px solid #ddd6cb;
 }
 .hqd-site .marketing-hero__footer > p {
@@ -201,7 +201,7 @@
   max-width: 94rem;
   margin: 0 auto;
   padding: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5rem);
-  background: #f5f2ed;
+  background: #f0eff4;
   color: #111416;
 }
 .studio-page-intro > span {
@@ -249,7 +249,7 @@
   max-width: 94rem;
   margin: 0 auto;
   padding: clamp(4rem, 7vw, 7rem) clamp(2rem, 7vw, 7rem);
-  background: #f5f2ed;
+  background: #f0eff4;
   color: #111416;
   border: 0;
   border-radius: 0;
@@ -389,7 +389,7 @@
 .hqd-site .ab-hero {
   max-width: 94rem;
   margin: 0 auto;
-  background: #f5f2ed;
+  background: #f0eff4;
   color: #111416;
 }
 .hqd-site .ab-hero-grid {
@@ -471,7 +471,7 @@
   margin-inline: auto;
   height: 84px;
   padding: 10px clamp(1rem, 3vw, 3rem);
-  background: #f0eff5;
+  background: #f0eff4;
 }
 .hqd-site:has(.home-showcase) .hq-header-inner {
   max-width: none;
@@ -519,12 +519,12 @@
   color-scheme: light;
   --primary: #1c1b1a;
   --primary-foreground: #fff;
-  --surface: #f5f2ed;
+  --surface: #f0eff4;
   --surface-raised: #fffdf9;
   --hairline: #2d251c24;
   --ink: #1c1b1a;
   --ink-muted: #68615b;
-  --background: #f5f2ed;
+  --background: #f0eff4;
   --foreground: #1c1b1a;
   --card: #fffdf9;
   --secondary: #eae3da;
@@ -532,14 +532,14 @@
   --muted-foreground: #68615b;
   --border: #2d251c24;
   --input: #2d251c30;
-  --hqd-bg: #f5f2ed;
+  --hqd-bg: #f0eff4;
   --hqd-panel: #fffdf9;
   --hqd-panel-2: #ede7df;
   --hqd-line: #2d251c24;
   --hqd-text: #1c1b1a;
   --hqd-muted: #68615b;
   --hqd-dim: #817a74;
-  background: #f5f2ed;
+  background: #f0eff4;
   color: #1c1b1a;
 }
 .hqd-site .hqd-tone-raised { background: #fffdf9; }
@@ -548,8 +548,8 @@
 .hqd-site .hqd-plan { background: #fffdf9; }
 .hqd-site .hqd-plan-top { background: #f1ebe4; }
 .hqd-site .hqd-section { color: #1c1b1a; }
-.hqd-site > .hq-header { background: #f5f2ed; }
-.hqd.hqd-site .hq-header-inner { background: #f5f2edee; border-color: #d8cec4; }
+.hqd-site > .hq-header { background: #f0eff4; }
+.hqd.hqd-site .hq-header-inner { background: #f0eff4ee; border-color: #d8cec4; }
 .hqd-site .hq-header[data-scrolled] .hq-header-inner { box-shadow: 0 12px 36px #39241713; }
 .hqd-site footer.studio-footer {
   background: #eee8df;
@@ -595,7 +595,7 @@
 .hqd.hqd-site footer input[type="email"]::placeholder { color: #817a74; }
 .hqd.hqd-site section.hqd-hero-section,
 .hqd.hqd-site .hqd-page-panel {
-  background: radial-gradient(ellipse at 50% 110%, #ffb36833, transparent 48%), #f5f2ed;
+  background: radial-gradient(ellipse at 50% 110%, #ffb36833, transparent 48%), #f0eff4;
   border-color: #d8cec4;
   color: #1c1b1a;
 }
@@ -684,7 +684,7 @@
   max-width: 94rem;
   margin-inline: auto;
   padding: 6px clamp(0.75rem, 3vw, 2.5rem);
-  background: #f0eff5;
+  background: #f0eff4;
 }
 .hqd.hqd-site .home-showcase-start,
 .hqd.hqd-site .marketing-hero__button:not(.marketing-hero__button--secondary),

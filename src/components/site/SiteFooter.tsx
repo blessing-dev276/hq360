@@ -39,6 +39,12 @@ export function SiteFooter() {
   return (
     <footer className="bg-carbon text-[oklch(0.9_0.006_90)]">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
+        <div className="studio-footer-head">
+          <span>HAVE SOMETHING IN MIND?</span>
+          <Link to={contact}>
+            LET’S BUILD <span>↗</span>
+          </Link>
+        </div>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Logo variant="mono" size={30} />

@@ -1,7 +1,12 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import editorialPortrait from "@/assets/agency-editorial-hero.jpg";
-import audiencePortrait from "@/assets/agency-editorial-audience.jpg";
+import portraitOne from "@/assets/team-hero-1-rim-720.webp";
+import portraitTwo from "@/assets/team-hero-2-rim-720.webp";
+import portraitThree from "@/assets/team-hero-3-rim-720.webp";
+import portraitFour from "@/assets/team-hero-4-rim-720.webp";
+import portraitFive from "@/assets/team-hero-5-rim-720.webp";
 import "./agency-detail-hero.css";
+
+const teamPortraits = [portraitOne, portraitTwo, portraitThree, portraitFour, portraitFive];
 
 type Action = { label: string; href: string };
 
@@ -10,6 +15,7 @@ export function AgencyDetailHero({
   title,
   description,
   tags,
+  imageIndex = 0,
   primary,
   secondary,
 }: {
@@ -17,6 +23,7 @@ export function AgencyDetailHero({
   title: string;
   description: string;
   tags: string[];
+  imageIndex?: number;
   primary: Action;
   secondary: Action;
 }) {
@@ -34,8 +41,8 @@ export function AgencyDetailHero({
       </div>
       <div className="agency-detail-visual">
         <img
-          src={kind === "Service" ? editorialPortrait : audiencePortrait}
-          alt="Editorial portrait in dramatic orange studio light"
+          src={teamPortraits[imageIndex % teamPortraits.length]}
+          alt="HQ360 team member"
           fetchPriority="high"
         />
         <div className="agency-detail-visual-shade" />

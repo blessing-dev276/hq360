@@ -1,55 +1,99 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { CORE_SERVICES } from "@/data/agency";
-import teamImage from "@/assets/team-group-hero.webp";
+import teamPortrait from "@/assets/team-hero-2-rim-720.webp";
 import "./home-showcase.css";
 
 export function HomeShowcase() {
   return (
     <section className="home-showcase" aria-labelledby="home-showcase-title">
-      <div className="home-showcase-intro">
-        <p className="home-showcase-kicker">
-          HQ360 SPACE <span /> Creative and digital studio
-        </p>
+      <div className="home-showcase-heading">
+        <div className="home-showcase-meta">
+          <span>© HQ360 SPACE</span>
+          <span>CREATIVE + DIGITAL STUDIO</span>
+        </div>
         <h1 id="home-showcase-title">
-          Ideas made real.
+          MAKE IT
           <br />
-          <em>From every angle.</em>
+          <em>MATTER.</em>
         </h1>
-        <p className="home-showcase-lede">
-          Websites, apps, automation and content built by one connected team for the way your
-          business works.
-        </p>
-        <div className="home-showcase-actions">
-          <a href="#project-inquiry" className="home-showcase-primary">
-            Start a project <ArrowUpRight size={17} />
-          </a>
-          <a href="#work" className="home-showcase-secondary">
-            Explore our work <ArrowDown size={16} />
-          </a>
-        </div>
-        <span className="home-showcase-watermark" aria-hidden="true">
-          HQ360
-        </span>
       </div>
-
-      <div className="home-showcase-feature">
-        <div className="home-showcase-image">
-          <img src={teamImage} alt="The HQ360 creative team together" fetchPriority="high" />
-          <div className="home-showcase-image-caption">
-            <span>One team. Every angle.</span>
-            <Link to="/about">
-              Meet HQ360 <ArrowUpRight size={17} />
-            </Link>
+      <div className="home-showcase-visual">
+        <img src={teamPortrait} alt="HQ360 team member" fetchPriority="high" />
+        <div className="home-showcase-visual-shade" />
+        <div className="home-showcase-visual-top">
+          <span>
+            <b>01 /</b> Strategy
+          </span>
+          <span>
+            <b>02 /</b> Creativity
+          </span>
+          <span>
+            <b>03 /</b> Delivery
+          </span>
+        </div>
+        <div className="home-showcase-visual-bottom">
+          <div>
+            <p>
+              Websites, apps, automation and content. One connected team to turn your next idea into
+              work that moves your business forward.
+            </p>
+            <div className="home-showcase-actions">
+              <a href="#project-inquiry">
+                Start a project <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href="#work">
+                See our work <ArrowDown size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="home-showcase-tags">
+            <span>Clear thinking</span>
+            <span>Useful technology</span>
+            <span>Better experiences</span>
           </div>
         </div>
-        <div className="home-showcase-services" id="services">
-          <div className="home-showcase-services-heading">
-            <span>What we do</span>
-            <Link to="/services">
-              View all services <ArrowUpRight size={15} />
-            </Link>
+      </div>
+      <div className="home-showcase-ticker" aria-label="Our services">
+        {CORE_SERVICES.map((service) => (
+          <Link key={service.slug} to="/services/$slug" params={{ slug: service.slug }}>
+            <i aria-hidden="true" />
+            {service.name}
+          </Link>
+        ))}
+      </div>
+      <div className="home-showcase-editorial">
+        <p>
+          HQ360 SPACE
+          <br />
+          THE WAY WE WORK
+        </p>
+        <div>
+          <h2>
+            We make the complex <em>feel clear.</em>
+          </h2>
+          <p>
+            Good work starts with understanding what matters. We shape the right brief, assemble the
+            right people and bring every part together—from the first idea to the finished
+            experience.
+          </p>
+        </div>
+      </div>
+      <div className="home-showcase-services" id="services">
+        <div className="home-showcase-section-head">
+          <div>
+            <span>01 / WHAT WE DO</span>
+            <h2>
+              One team.
+              <br />
+              Many ways forward.
+            </h2>
           </div>
+          <Link to="/services">
+            Explore all services <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="home-showcase-service-list">
           {CORE_SERVICES.map((service, index) => (
             <Link
               key={service.slug}
@@ -57,12 +101,10 @@ export function HomeShowcase() {
               params={{ slug: service.slug }}
               className="home-showcase-service"
             >
-              <span className="home-showcase-service-number">0{index + 1}</span>
-              <span className="home-showcase-service-name">{service.name}</span>
-              <span className="home-showcase-service-description">{service.description}</span>
-              <span className="home-showcase-service-arrow">
-                <ArrowUpRight size={18} />
-              </span>
+              <span>0{index + 1}</span>
+              <strong>{service.name}</strong>
+              <p>{service.description}</p>
+              <ArrowUpRight size={25} aria-hidden="true" />
             </Link>
           ))}
         </div>

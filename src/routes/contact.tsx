@@ -5,6 +5,7 @@ import { Container, Section, SectionHeader } from "@/components/site/Primitives"
 import { ProjectInquiryForm } from "@/components/site/ProjectInquiryForm";
 import { FaqSection } from "@/components/site/FaqSection";
 import { BRAND } from "@/config/brand";
+import teamImage from "@/assets/team-group-hero.webp";
 import { buildSeo, breadcrumbSchema, faqSchema } from "@/lib/seo";
 
 const CONTACT_FAQS = [
@@ -50,15 +51,18 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const context = Route.useSearch();
   return (
-    <>
+    <div className="studio-contact">
       <Section tone="hero">
         <SectionHeader
           as="h1"
           eyebrow="Start a project"
-          title="Tell us about your project"
+          title="Let's talk."
           intro="The more context you give, the more useful our first reply will be. Everything here is optional except your name and email."
         />
       </Section>
+      <div className="studio-page-photo studio-contact-photo">
+        <img src={teamImage} alt="The HQ360 team together" />
+      </div>
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-16">
           <div>
@@ -109,6 +113,6 @@ function ContactPage() {
           </p>
         </Container>
       </Section>
-    </>
+    </div>
   );
 }

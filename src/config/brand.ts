@@ -26,13 +26,13 @@ export const BRAND = {
   whatsapp: "+1 (361) 466-0223",
   /** wa.me deep link — digits only, no "+". */
   whatsappHref: "https://wa.me/13614660223",
-  tagline: "Your expertise. Your own website.",
+  tagline: "One team. Every angle.",
   /** One-paragraph positioning, reused in meta descriptions and the footer. */
   positioning:
-    "HQ360 helps independent experts create personal websites, showcase portfolios and testimonials, and publish their professional presence on a unique subdomain.",
+    "HQ360 brings strategy, design, development, automation and content together to build useful digital experiences for ambitious businesses.",
   /** Short descriptor for schema.org and OG site name. */
-  descriptor: "Expert website-building platform",
-  serviceArea: "For independent experts, freelancers and creators.",
+  descriptor: "Creative and digital studio",
+  serviceArea: "For businesses, authors, creators and teams worldwide.",
 } as const;
 
 export const CTAS = {

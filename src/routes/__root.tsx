@@ -12,6 +12,7 @@ import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import loadingCss from "../components/site/loading/route-loading.css?url";
+import redesignCss from "../components/site/site-redesign.css?url";
 import { PageLoadError, RouteProgress } from "@/components/site/loading/RouteLoading";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -62,6 +63,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: expertSignupCss },
       { rel: "stylesheet", href: appCss },
       { rel: "stylesheet", href: loadingCss },
+      { rel: "stylesheet", href: redesignCss },
       {
         rel: "preload",
         href: "/fonts/inter-latin.woff2",
@@ -106,6 +108,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   // Admin, Scout, the expert dashboard, private audit links and checkout
   // all have their own dedicated shell and manage their own theming --
   // they never get the public SiteHeader/SiteFooter/CookieBanner/etc, and
@@ -133,7 +136,7 @@ function RootComponent() {
       </a>
       <div className={privateAudit ? undefined : "hqd dark hqd-site"}>
         {!privateAudit && !platformHome && <SiteHeader />}
-        <main id="main">
+        <main id="main" key={pathname}>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>

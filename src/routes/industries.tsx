@@ -15,7 +15,7 @@ export const Route = createFileRoute("/industries")({
     <>
       <MarketingHero
         eyebrow="HQ360 / Who we help"
-        title="Different businesses. Specific needs."
+        title="Who we help."
         description="Explore a starting point shaped around your business."
         primary={{ label: "Start a project", href: "/contact" }}
         secondary={{ label: "Find your industry", href: "#industries" }}

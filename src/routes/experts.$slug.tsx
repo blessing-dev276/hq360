@@ -346,6 +346,7 @@ function ExpertProfilePage() {
         showVisual={false}
         showFooter={false}
         showTeam={false}
+        portrait={person.photo ? { src: person.photo, alt: person.name } : undefined}
         eyebrow={person.headline}
         title={person.name}
         description={shortIntro(person)}
@@ -358,15 +359,6 @@ function ExpertProfilePage() {
         <div className="hqd-wrap">
           <Reveal className="hqd-split">
             <div>
-              {person.photo ? (
-                <img
-                  src={person.photo}
-                  alt={person.name}
-                  width={112}
-                  height={112}
-                  className="mb-6 size-28 rounded-full object-cover"
-                />
-              ) : null}
               <Eyebrow>Who {first} is</Eyebrow>
               <h2 className="hqd-h2">
                 Work with

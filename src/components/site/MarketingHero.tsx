@@ -52,6 +52,7 @@ export function MarketingHero({
   showVisual = true,
   showFooter = true,
   showTeam = true,
+  portrait,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -63,10 +64,11 @@ export function MarketingHero({
   showVisual?: boolean;
   showFooter?: boolean;
   showTeam?: boolean;
+  portrait?: { src: string; alt: string };
 }) {
   return (
     <section
-      className={showVisual ? "marketing-hero" : "marketing-hero marketing-hero--compact"}
+      className={`marketing-hero${showVisual ? "" : " marketing-hero--compact"}${portrait ? " marketing-hero--portrait" : ""}`}
       aria-labelledby="marketing-hero-title"
     >
       <div className="marketing-hero__content">
@@ -102,6 +104,11 @@ export function MarketingHero({
           A clear brief. A shared plan. A great place to start.
         </p>
       </div>
+      {portrait && (
+        <div className="marketing-hero__portrait">
+          <img src={portrait.src} alt={portrait.alt} loading="eager" decoding="async" />
+        </div>
+      )}
       {showVisual && (
         <div className="marketing-hero__light" aria-hidden="true">
           <span />

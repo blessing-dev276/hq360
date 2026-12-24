@@ -24,6 +24,7 @@ import { Route as CreatorsRouteImport } from './routes/creators'
 import { Route as EcommerceRouteImport } from './routes/ecommerce'
 import { Route as ExpertRouteImport } from './routes/expert'
 import { Route as ExpertSignupRouteImport } from './routes/expert-signup'
+import { Route as ExpertWebsitesRouteImport } from './routes/expert-websites'
 import { Route as ExpertWelcomeRouteImport } from './routes/expert-welcome'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as GuaranteeRouteImport } from './routes/guarantee'
@@ -317,6 +318,11 @@ const ExpertRoute = ExpertRouteImport.update({
 const ExpertSignupRoute = ExpertSignupRouteImport.update({
   id: '/expert-signup',
   path: '/expert-signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertWebsitesRoute = ExpertWebsitesRouteImport.update({
+  id: '/expert-websites',
+  path: '/expert-websites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExpertWelcomeRoute = ExpertWelcomeRouteImport.update({
@@ -1486,6 +1492,7 @@ export interface FileRoutesByFullPath {
   '/ecommerce': typeof EcommerceRoute
   '/expert': typeof ExpertRoute
   '/expert-signup': typeof ExpertSignupRoute
+  '/expert-websites': typeof ExpertWebsitesRoute
   '/expert-welcome': typeof ExpertWelcomeRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
@@ -1721,6 +1728,7 @@ export interface FileRoutesByTo {
   '/ecommerce': typeof EcommerceRoute
   '/expert': typeof ExpertRoute
   '/expert-signup': typeof ExpertSignupRoute
+  '/expert-websites': typeof ExpertWebsitesRoute
   '/expert-welcome': typeof ExpertWelcomeRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
@@ -1957,6 +1965,7 @@ export interface FileRoutesById {
   '/ecommerce': typeof EcommerceRoute
   '/expert': typeof ExpertRoute
   '/expert-signup': typeof ExpertSignupRoute
+  '/expert-websites': typeof ExpertWebsitesRoute
   '/expert-welcome': typeof ExpertWelcomeRoute
   '/faqs': typeof FaqsRoute
   '/guarantee': typeof GuaranteeRoute
@@ -2194,6 +2203,7 @@ export interface FileRouteTypes {
     | '/ecommerce'
     | '/expert'
     | '/expert-signup'
+    | '/expert-websites'
     | '/expert-welcome'
     | '/faqs'
     | '/guarantee'
@@ -2429,6 +2439,7 @@ export interface FileRouteTypes {
     | '/ecommerce'
     | '/expert'
     | '/expert-signup'
+    | '/expert-websites'
     | '/expert-welcome'
     | '/faqs'
     | '/guarantee'
@@ -2664,6 +2675,7 @@ export interface FileRouteTypes {
     | '/ecommerce'
     | '/expert'
     | '/expert-signup'
+    | '/expert-websites'
     | '/expert-welcome'
     | '/faqs'
     | '/guarantee'
@@ -2900,6 +2912,7 @@ export interface RootRouteChildren {
   EcommerceRoute: typeof EcommerceRoute
   ExpertRoute: typeof ExpertRoute
   ExpertSignupRoute: typeof ExpertSignupRoute
+  ExpertWebsitesRoute: typeof ExpertWebsitesRoute
   ExpertWelcomeRoute: typeof ExpertWelcomeRoute
   FaqsRoute: typeof FaqsRoute
   GuaranteeRoute: typeof GuaranteeRoute
@@ -3167,6 +3180,13 @@ declare module '@tanstack/react-router' {
       path: '/expert-signup'
       fullPath: '/expert-signup'
       preLoaderRoute: typeof ExpertSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expert-websites': {
+      id: '/expert-websites'
+      path: '/expert-websites'
+      fullPath: '/expert-websites'
+      preLoaderRoute: typeof ExpertWebsitesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/expert-welcome': {
@@ -5190,6 +5210,7 @@ const rootRouteChildren: RootRouteChildren = {
   EcommerceRoute: EcommerceRoute,
   ExpertRoute: ExpertRoute,
   ExpertSignupRoute: ExpertSignupRoute,
+  ExpertWebsitesRoute: ExpertWebsitesRoute,
   ExpertWelcomeRoute: ExpertWelcomeRoute,
   FaqsRoute: FaqsRoute,
   GuaranteeRoute: GuaranteeRoute,

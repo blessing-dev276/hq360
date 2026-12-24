@@ -44,12 +44,21 @@ export function HomeShowcase() {
             fetchPriority="high"
           />
           <a href="#work" className="home-showcase-image-link" aria-label="Explore our work">
-            <ArrowUpRight size={19} aria-hidden="true" />
-            <span>
-              Explore
-              <br />
-              our work
-            </span>
+            <svg className="home-showcase-image-link-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <path
+                  id="home-work-badge-circle"
+                  d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
+                />
+              </defs>
+              <circle cx="50" cy="50" r="32" />
+              <text>
+                <textPath href="#home-work-badge-circle">
+                  EXPLORE OUR WORK · SEE WHAT WE BUILD ·
+                </textPath>
+              </text>
+            </svg>
+            <ArrowUpRight className="home-showcase-image-link-arrow" size={19} aria-hidden="true" />
           </a>
         </div>
         <div className="home-showcase-services" id="services">

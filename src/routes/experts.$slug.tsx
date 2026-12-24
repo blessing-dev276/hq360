@@ -344,6 +344,8 @@ function ExpertProfilePage() {
   return (
     <div className="hqd">
       <MarketingHero
+        showVisual={false}
+        showFooter={false}
         eyebrow={person.headline}
         title={person.name}
         description={shortIntro(person)}

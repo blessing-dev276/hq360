@@ -32,6 +32,8 @@ function AboutPage() {
   return (
     <>
       <MarketingHero
+        showVisual={false}
+        showFooter={false}
         eyebrow="About HQ360"
         title={
           <>

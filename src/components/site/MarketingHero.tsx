@@ -50,6 +50,7 @@ export function MarketingHero({
   highlights = DEFAULT_HIGHLIGHTS,
   proofLabel = "One connected team. Every angle.",
   showVisual = true,
+  showFooter = true,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -59,9 +60,13 @@ export function MarketingHero({
   highlights?: string[];
   proofLabel?: string;
   showVisual?: boolean;
+  showFooter?: boolean;
 }) {
   return (
-    <section className="marketing-hero" aria-labelledby="marketing-hero-title">
+    <section
+      className={showVisual ? "marketing-hero" : "marketing-hero marketing-hero--compact"}
+      aria-labelledby="marketing-hero-title"
+    >
       <div className="marketing-hero__content">
         <p className="marketing-hero__eyebrow">
           <span aria-hidden="true" />
@@ -97,17 +102,19 @@ export function MarketingHero({
           <span />
         </div>
       )}
-      <div className="marketing-hero__footer">
-        <p>Good work starts with the right team.</p>
-        <ul>
-          {highlights.map((item) => (
-            <li key={item}>
-              <Check size={15} aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {showFooter && (
+        <div className="marketing-hero__footer">
+          <p>Good work starts with the right team.</p>
+          <ul>
+            {highlights.map((item) => (
+              <li key={item}>
+                <Check size={15} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

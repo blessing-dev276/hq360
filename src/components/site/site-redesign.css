@@ -708,3 +708,12 @@
     color: #24211e;
   }
 }
+
+/* Keep the first content section close when the portrait panel is absent. */
+.hqd-site .marketing-hero--compact {
+  margin-bottom: 0;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+.hqd-site .marketing-hero--compact .marketing-hero__note { margin-bottom: 0; }
+.hqd-site .marketing-hero--compact + .hqd-section,
+.hqd-site .marketing-hero--compact + section { padding-top: clamp(3rem, 6vw, 6rem); }

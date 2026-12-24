@@ -23,6 +23,8 @@ function ExpertsPage() {
   return (
     <div className="hqd">
       <MarketingHero
+        showVisual={false}
+        showFooter={false}
         eyebrow="The people behind HQ360"
         title={
           <>

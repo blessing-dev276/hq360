@@ -7,18 +7,17 @@ import { Reveal } from "../Reveal";
 import { TestimonialStrip } from "../TestimonialStrip";
 import { ProjectInquiryForm } from "../ProjectInquiryForm";
 import { Eyebrow, Grain, Num, PersonCard, Pill } from "../hqd/Hqd";
-import { HomeHero } from "../hqd/HomeHero";
+import { HomeShowcase } from "./HomeShowcase";
 import { AgencyWork } from "../AgencyWork";
 import { ExpertVoices } from "../ExpertVoices";
 import { Packages } from "../hqd/Packages";
-import { ServiceCards } from "../hqd/ServiceCards";
 
 export function HomeExperience() {
   const directory = useExpertDirectory();
 
   return (
     <div className="hqd dark">
-      <HomeHero />
+      <HomeShowcase />
 
       <section id="work" className="hqd-section">
         <div className="hqd-wrap">
@@ -28,8 +27,13 @@ export function HomeExperience() {
               <h2 className="hqd-h2">See what we build.</h2>
             </div>
             <div className="hqd-split-aside">
-              <p className="hqd-lede">Explore delivered projects and expert portfolio examples across technology, marketing and creative work.</p>
-              <Pill to="/work" tone="orange">View our portfolio</Pill>
+              <p className="hqd-lede">
+                Explore delivered projects and expert portfolio examples across technology,
+                marketing and creative work.
+              </p>
+              <Pill to="/work" tone="orange">
+                View our portfolio
+              </Pill>
             </div>
           </Reveal>
           <AgencyWork limit={4} />
@@ -75,35 +79,6 @@ export function HomeExperience() {
               </div>
             ))}
           </Reveal>
-        </div>
-      </section>
-
-      <section className="hqd-section" style={{ paddingTop: 0 }}>
-        <div className="hqd-wrap">
-          <Reveal className="hqd-split">
-            <div>
-              <Eyebrow>Services</Eyebrow>
-              <h2 className="hqd-h2">
-                Build. Automate.
-                <br />
-                Market.
-              </h2>
-            </div>
-            <div className="hqd-split-aside">
-              <p className="hqd-lede">
-                Get the right technology and creative support for your next stage of growth.
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
-                <p className="hqd-body" style={{ maxWidth: "16rem" }}>
-                  Choose a service or combine them around one clear brief.
-                </p>
-                <Pill to="/services" tone="orange">
-                  All services
-                </Pill>
-              </div>
-            </div>
-          </Reveal>
-          <ServiceCards />
         </div>
       </section>
 

@@ -465,3 +465,50 @@
   background: linear-gradient(90deg, #ff5a00, #ffb267);
   box-shadow: 0 0 14px #ff5a0088;
 }
+/* The homepage header sits on the same light canvas as the reference layout. */
+.hqd-site:has(.home-showcase) > .hq-header {
+  max-width: calc(94rem - 2 * var(--hqd-gutter, 3rem));
+  margin-inline: auto;
+  height: 84px;
+  padding: 10px clamp(1rem, 3vw, 3rem);
+  background: #f0eff5;
+}
+.hqd-site:has(.home-showcase) .hq-header-inner {
+  max-width: none;
+  height: 64px;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.hqd-site:has(.home-showcase) .hq-nav-link {
+  color: #34313b;
+}
+.hqd-site:has(.home-showcase) .hq-nav-link:hover {
+  background: #201c2512;
+}
+.hqd-site:has(.home-showcase) .hq-header-cta {
+  background: #24222b;
+  color: #fff;
+  border-color: #24222b;
+}
+.hqd-site:has(.home-showcase) .hq-mobile-toggle {
+  color: #24222b;
+  background: #24222b0d;
+  border-color: #24222b30;
+}
+.hqd-site:has(.home-showcase) .hq-header-surface {
+  display: none;
+}
+@media (max-width: 767px) {
+  .hqd-site:has(.home-showcase) > .hq-header {
+    max-width: calc(100% - 1.2rem);
+    height: 74px;
+    padding: 7px 1rem;
+  }
+  .hqd-site:has(.home-showcase) .hq-header-inner {
+    height: 60px;
+  }
+}

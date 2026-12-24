@@ -4,7 +4,7 @@
   padding: 0 var(--hqd-gutter, clamp(1rem, 4vw, 3rem));
 }
 .agency-detail-heading {
-  background: #f0eff4;
+  background: #faf9f6;
   color: #111416;
   padding: clamp(2rem, 4vw, 4rem) clamp(1.2rem, 4vw, 4rem) clamp(2.1rem, 4.5vw, 4.5rem);
   overflow: hidden;
@@ -157,7 +157,7 @@
   outline-offset: 3px;
 }
 .agency-detail-action-primary {
-  background: #f0eff4;
+  background: #faf9f6;
   color: #111416;
 }
 .agency-detail-action-primary:hover {
@@ -197,7 +197,7 @@
   display: flex;
   overflow-x: auto;
   scrollbar-width: none;
-  background: #f0eff4;
+  background: #faf9f6;
   color: #333;
   border-bottom: 1px solid #ddd6cb;
 }
@@ -224,7 +224,7 @@
   margin-right: 0.7rem;
 }
 .agency-detail-editorial {
-  background: #f0eff4;
+  background: #faf9f6;
   color: #111416;
   padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 8vw, 8rem) clamp(5rem, 9vw, 9rem);
   display: grid;

@@ -1830,7 +1830,7 @@
 /* <html data-panel-theme="light"> is set by PanelThemeToggle (follows the OS by default). */
 html[data-panel-theme="light"] .admin-workspace,
 html[data-panel-theme="light"] .admin-dialog {
-  --background: #f0eff4;
+  --background: #faf9f6;
   --card: #ffffff;
   --surface-2: #ffffff;
   --ink-rgb: 17 20 22;

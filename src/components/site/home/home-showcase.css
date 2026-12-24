@@ -1,6 +1,6 @@
 .home-showcase {
-  --home-cream: #f0eff4;
-  --home-ink: #24232b;
+  --home-cream: #faf9f6;
+  --home-ink: #111416;
   max-width: 94rem;
   margin: 0 auto;
   padding: 0 var(--hqd-gutter, clamp(1rem, 4vw, 3rem));
@@ -41,7 +41,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  color: #4b4955;
+  color: #514b45;
   text-decoration: none;
   font-size: 0.73rem;
   font-weight: 600;
@@ -92,7 +92,7 @@
   z-index: 2;
   max-width: 35rem;
   margin: 1.1rem 0 0;
-  color: #696672;
+  color: #6b645e;
   font-size: clamp(0.85rem, 1.1vw, 1rem);
   line-height: 1.5;
   text-wrap: balance;
@@ -128,7 +128,7 @@
   transform: translateX(-50%);
   font: 700 clamp(14rem, 32vw, 34rem)/0.8 var(--font-display);
   letter-spacing: -0.11em;
-  color: #34323d12;
+  color: #34302b12;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -168,7 +168,7 @@
   transform: translate(-50%, -50%);
   width: 6.4rem;
   aspect-ratio: 1;
-  border: 5px solid #f0eff4;
+  border: 5px solid #faf9f6;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -179,7 +179,7 @@
   transition: background 0.25s ease, scale 0.25s ease;
 }
 .home-showcase-image-link:hover {
-  background: #5d43a3;
+  background: #df4e0d;
   scale: 1.05;
 }
 .home-showcase-image-link-ring {
@@ -219,7 +219,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  color: #5f5c69;
+  color: #615a54;
   font-size: 0.7rem;
 }
 .home-showcase-editorial-label i {
@@ -237,7 +237,7 @@
 .home-showcase-editorial div > p {
   max-width: 36rem;
   margin-top: 1.3rem;
-  color: #64616d;
+  color: #68615b;
   line-height: 1.65;
   font-size: clamp(0.9rem, 1.1vw, 1.05rem);
 }
@@ -249,7 +249,7 @@
   margin: 2.5rem 0 0;
 }
 .home-showcase-facts > div {
-  border-top: 1px solid #27243026;
+  border-top: 1px solid #2d251c26;
   padding-top: 1.25rem;
 }
 .home-showcase-facts dt {
@@ -258,7 +258,7 @@
 }
 .home-showcase-facts dd {
   margin-top: 0.3rem;
-  color: #65616d;
+  color: #68615b;
   font-size: 0.75rem;
 }
 .home-showcase-next {
@@ -267,7 +267,7 @@
   justify-content: center;
   gap: 0.6rem;
   padding: 1.2rem;
-  color: #53505d;
+  color: #5d554e;
   background: var(--home-cream);
   font-size: 0.78rem;
   text-decoration: none;

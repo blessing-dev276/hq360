@@ -51,6 +51,7 @@ export function MarketingHero({
   proofLabel = "One connected team. Every angle.",
   showVisual = true,
   showFooter = true,
+  showTeam = true,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -61,6 +62,7 @@ export function MarketingHero({
   proofLabel?: string;
   showVisual?: boolean;
   showFooter?: boolean;
+  showTeam?: boolean;
 }) {
   return (
     <section
@@ -72,19 +74,22 @@ export function MarketingHero({
           <span aria-hidden="true" />
           {eyebrow}
         </p>
-        <Link to="/experts" className="marketing-hero__team" aria-label="Meet the HQ360 team">
-          <span className="marketing-hero__faces" aria-hidden="true">
-            {TEAM_PORTRAITS.map((src) => (
-              <img key={src} src={src} alt="" width={38} height={38} decoding="async" />
-            ))}
-          </span>
-          <span>
-            {proofLabel}
-            <small>
-              Meet the people behind your next project <ArrowUpRight size={12} aria-hidden="true" />
-            </small>
-          </span>
-        </Link>
+        {showTeam && (
+          <Link to="/experts" className="marketing-hero__team" aria-label="Meet the HQ360 team">
+            <span className="marketing-hero__faces" aria-hidden="true">
+              {TEAM_PORTRAITS.map((src) => (
+                <img key={src} src={src} alt="" width={38} height={38} decoding="async" />
+              ))}
+            </span>
+            <span>
+              {proofLabel}
+              <small>
+                Meet the people behind your next project{" "}
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </small>
+            </span>
+          </Link>
+        )}
         <h1 id="marketing-hero-title" className="marketing-hero__title">
           {title}
         </h1>

@@ -11,7 +11,7 @@ import { fetchPublicContent } from "@/lib/public-content";
 import { getCoreService, getAudience } from "@/data/agency";
 import { Reveal } from "@/components/site/Reveal";
 import { ReviewCards, type PublicReview } from "@/components/site/hqd/ReviewCards";
-import { Eyebrow, Grain, PersonCard, Pill } from "@/components/site/hqd/Hqd";
+import { Eyebrow, Grain, Pill } from "@/components/site/hqd/Hqd";
 
 type PortfolioItem = {
   id: string;
@@ -339,13 +339,13 @@ function ExpertProfilePage() {
 
   const first = person.name.split(/\s+/)[0] ?? person.name;
   const [intro, ...rest] = paragraphs(person);
-  const others = all.filter((item) => item.slug !== person.slug).slice(0, 4);
 
   return (
     <div className="hqd">
       <MarketingHero
         showVisual={false}
         showFooter={false}
+        showTeam={false}
         eyebrow={person.headline}
         title={person.name}
         description={shortIntro(person)}
@@ -498,29 +498,6 @@ function ExpertProfilePage() {
             <div className="hqd-cards hqd-video-cards" style={{ marginTop: "1.5rem" }}>
               {testimonials.map((item) => (
                 <TestimonialCard key={item.id} item={item} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {others.length > 0 && (
-        <section className="hqd-section" style={{ paddingTop: 0 }}>
-          <div className="hqd-wrap">
-            <Reveal className="hqd-split">
-              <div>
-                <Eyebrow>Keep exploring</Eyebrow>
-                <h2 className="hqd-h2">More experts</h2>
-              </div>
-              <div className="hqd-split-aside">
-                <Pill to="/expert-signup" tone="ghost">
-                  Become an Expert
-                </Pill>
-              </div>
-            </Reveal>
-            <div className="hqd-people">
-              {others.map((item) => (
-                <PersonCard key={item.slug} person={item} />
               ))}
             </div>
           </div>

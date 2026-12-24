@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { AUDIENCES, CORE_SERVICES } from "@/data/agency";
+import { ArrowUpRight } from "lucide-react";
 import officeImage from "@/assets/warm-golden-home-office.jpg";
 import thumbOne from "@/assets/team-hero-1-thumb.webp";
 import thumbTwo from "@/assets/team-hero-2-thumb.webp";
@@ -62,35 +61,6 @@ export function HomeShowcase() {
           </a>
         </div>
       </div>
-      <div className="home-showcase-editorial">
-        <p className="home-showcase-editorial-label">
-          <i aria-hidden="true" /> INTRODUCTION
-        </p>
-        <div>
-          <h2>One team for the idea, the build and everything in between.</h2>
-          <p>
-            We bring design, technology and clear thinking together to make useful work for
-            ambitious businesses. Start with one service or bring us a bigger challenge.
-          </p>
-        </div>
-        <dl className="home-showcase-facts">
-          <div>
-            <dt>{CORE_SERVICES.length}</dt>
-            <dd>Core services</dd>
-          </div>
-          <div>
-            <dt>{AUDIENCES.length}</dt>
-            <dd>Audiences we serve</dd>
-          </div>
-          <div>
-            <dt>01</dt>
-            <dd>Connected team</dd>
-          </div>
-        </dl>
-      </div>
-      <a href="#work" className="home-showcase-next">
-        Explore selected work <ArrowDown size={16} aria-hidden="true" />
-      </a>
     </section>
   );
 }

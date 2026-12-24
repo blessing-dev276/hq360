@@ -29,7 +29,6 @@ export function CapabilityDetailView({ capability }: { capability: Capability })
         title={capability.name}
         description={capability.tagline}
         tags={capability.services.map((service) => service.title).slice(0, 4)}
-        imageIndex={CAPABILITIES.findIndex((item) => item.slug === capability.slug)}
 
         primary={{
           label: "Start a project",

@@ -51,23 +51,6 @@ export function AgencyDetailHero({
           </span>
         ))}
       </div>
-      <div className="agency-detail-editorial">
-        <p>
-          THE HQ360 APPROACH
-          <br />
-          ONE TEAM. EVERY ANGLE.
-        </p>
-        <div>
-          <h2>
-            Good work starts with <em>clarity.</em>
-          </h2>
-          <p>
-            We shape the right brief, bring the right people together and make every detail count.
-            Explore the thinking, the work and the people behind this{" "}
-            {kind === "Service" ? "service" : "approach"}.
-          </p>
-        </div>
-      </div>
     </section>
   );
 }

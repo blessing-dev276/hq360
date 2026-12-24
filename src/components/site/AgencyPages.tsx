@@ -91,52 +91,15 @@ export function CoreServicePage({
         description={service.description}
         tags={service.deliverables.slice(0, 4)}
         primary={{ label: "Discuss your project", href: "#project-inquiry" }}
-        secondary={{ label: "Explore the service", href: "#service-details" }}
+        secondary={{ label: "See relevant work", href: "#relevant-work" }}
       />
-      <Section id="service-details" className="scroll-mt-28">
-        <p className="mb-10 max-w-2xl text-muted-foreground">{service.audience}</p>
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeader title="When this service helps" />
-            <ul className="mt-8 space-y-4">
-              {service.problems.map((item) => (
-                <li key={item} className="border-l border-brand pl-4">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-3xl">What we can deliver</h2>
-            <ul className="mt-8 space-y-4">
-              {service.deliverables.map((item) => (
-                <li key={item} className="border-b border-border pb-4">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="mt-12">
-          <h2 className="text-2xl">Common project types</h2>
-          <p className="mt-4 text-muted-foreground">{service.projects.join(" · ")}</p>
-        </div>
-      </Section>
-      <Section tone="raised">
+      <Section id="relevant-work" tone="raised" className="scroll-mt-28">
         <SectionHeader
           title="Relevant work"
           intro="Published examples that match this service. We keep gaps visible rather than presenting proposed work as a completed project."
         />
         <AgencyWork service={service.slug} limit={4} />
         <ExpertVoices service={service.slug} />
-      </Section>
-      <Section>
-        <SectionHeader title="How delivery works" />
-        <AgencyProcess />
-        <div className="mt-12 max-w-3xl">
-          <h2 className="text-2xl">What determines the scope</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">{service.scope}</p>
-        </div>
       </Section>
       {authorSlugs.length > 0 && (
         <Section tone="raised">

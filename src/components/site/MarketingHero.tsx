@@ -49,6 +49,7 @@ export function MarketingHero({
   secondary,
   highlights = DEFAULT_HIGHLIGHTS,
   proofLabel = "One connected team. Every angle.",
+  showVisual = true,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -57,6 +58,7 @@ export function MarketingHero({
   secondary: HeroAction;
   highlights?: string[];
   proofLabel?: string;
+  showVisual?: boolean;
 }) {
   return (
     <section className="marketing-hero" aria-labelledby="marketing-hero-title">
@@ -90,9 +92,11 @@ export function MarketingHero({
           A clear brief. A shared plan. A great place to start.
         </p>
       </div>
-      <div className="marketing-hero__light" aria-hidden="true">
-        <span />
-      </div>
+      {showVisual && (
+        <div className="marketing-hero__light" aria-hidden="true">
+          <span />
+        </div>
+      )}
       <div className="marketing-hero__footer">
         <p>Good work starts with the right team.</p>
         <ul>

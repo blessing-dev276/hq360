@@ -90,8 +90,6 @@ export function CoreServicePage({
         title={service.name}
         description={service.description}
         tags={service.deliverables.slice(0, 4)}
-        imageIndex={CORE_SERVICES.findIndex((item) => item.slug === service.slug)}
-
         primary={{ label: "Discuss your project", href: "#project-inquiry" }}
         secondary={{ label: "Explore the service", href: "#service-details" }}
       />
@@ -187,8 +185,6 @@ export function AudiencePage({ audience }: { audience: Audience }) {
         title={audience.name}
         description={audience.intro}
         tags={audience.solutions.map((solution) => solution.title).slice(0, 4)}
-        imageIndex={AUDIENCES.findIndex((item) => item.slug === audience.slug)}
-
         primary={{ label: "Start a project", href: "#project-inquiry" }}
         secondary={{ label: "How we can help", href: "#audience-details" }}
       />

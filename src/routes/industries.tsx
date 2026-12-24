@@ -14,6 +14,7 @@ export const Route = createFileRoute("/industries")({
   component: () => (
     <>
       <MarketingHero
+        showVisual={false}
         eyebrow="HQ360 / Who we help"
         title="Who we help."
         description="Explore a starting point shaped around your business."

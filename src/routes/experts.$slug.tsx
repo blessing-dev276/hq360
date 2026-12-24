@@ -293,7 +293,7 @@ function ExpertProfilePage() {
 
   if (!person) {
     return (
-      <div className="hqd dark">
+      <div className="hqd">
         <section className="hqd-page-hero">
           <div className="hqd-page-panel" style={{ minHeight: "32rem" }}>
             <span className="hqd-hero-shade" aria-hidden="true" />
@@ -342,7 +342,7 @@ function ExpertProfilePage() {
   const others = all.filter((item) => item.slug !== person.slug).slice(0, 4);
 
   return (
-    <div className="hqd dark">
+    <div className="hqd">
       <MarketingHero
         eyebrow={person.headline}
         title={person.name}

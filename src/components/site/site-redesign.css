@@ -512,3 +512,104 @@
     height: 60px;
   }
 }
+
+/* Public light system. Scoped so private workspaces keep their own theme. */
+.hqd.hqd-site,
+.hqd.hqd-site .hqd {
+  color-scheme: light;
+  --primary: #1c1b1a;
+  --primary-foreground: #fff;
+  --surface: #f5f2ed;
+  --surface-raised: #fffdf9;
+  --hairline: #2d251c24;
+  --ink: #1c1b1a;
+  --ink-muted: #68615b;
+  --background: #f5f2ed;
+  --foreground: #1c1b1a;
+  --card: #fffdf9;
+  --secondary: #eae3da;
+  --muted: #eae3da;
+  --muted-foreground: #68615b;
+  --border: #2d251c24;
+  --input: #2d251c30;
+  --hqd-bg: #f5f2ed;
+  --hqd-panel: #fffdf9;
+  --hqd-panel-2: #ede7df;
+  --hqd-line: #2d251c24;
+  --hqd-text: #1c1b1a;
+  --hqd-muted: #68615b;
+  --hqd-dim: #817a74;
+  background: #f5f2ed;
+  color: #1c1b1a;
+}
+.hqd-site .hqd-tone-raised { background: #fffdf9; }
+.hqd-site .hqd-tone-dark { background: #eee8df; }
+.hqd-site .hqd-band--outline { background: #ece4dc; -webkit-text-stroke-color: #594e45; box-shadow: none; }
+.hqd-site .hqd-plan { background: #fffdf9; }
+.hqd-site .hqd-plan-top { background: #f1ebe4; }
+.hqd-site .hqd-section { color: #1c1b1a; }
+.hqd-site > .hq-header { background: #f5f2ed; }
+.hqd.hqd-site .hq-header-inner { background: #f5f2edee; border-color: #d8cec4; }
+.hqd-site .hq-header[data-scrolled] .hq-header-inner { box-shadow: 0 12px 36px #39241713; }
+.hqd-site footer.studio-footer {
+  background: #eee8df;
+  color: #1c1b1a;
+  border-top: 1px solid #d9cec2;
+}
+.hqd-site .studio-footer-head { border-color: #d2c6ba; }
+.hqd-site .studio-footer-head > a { color: #1c1b1a; }
+.hqd-site .studio-footer-head > span { color: #b94310; }
+.hqd-site footer .text-\[oklch\(0\.78_0\.008_90\)\],
+.hqd-site footer .text-\[oklch\(0\.7_0\.008_90\)\],
+.hqd-site footer .text-\[oklch\(0\.82_0\.01_80\)\],
+.hqd-site footer .text-\[oklch\(0\.88_0\.008_90\)\],
+.hqd-site footer .text-\[oklch\(0\.68_0\.008_90\)\],
+.hqd-site footer .text-\[oklch\(0\.85_0\.006_90\)\],
+.hqd-site footer .text-\[oklch\(0\.95_0\.006_90\)\],
+.hqd-site footer .text-\[oklch\(0\.72_0\.008_90\)\],
+.hqd-site footer .text-\[oklch\(0\.62_0\.008_90\)\] { color: #5d554e; }
+.hqd-site footer .border-white\/10,
+.hqd-site footer .border-white\/15 { border-color: #cfc3b7; }
+.hqd-site footer .font-display { color: #1c1b1a; }
+.hqd-site .home-showcase-services {
+  background: #eae5ed;
+  color: #24222b;
+}
+.hqd-site .home-showcase-services-label,
+.hqd-site .home-showcase-service-number { color: #686174; }
+.hqd-site .home-showcase-services-label a { color: #4f3b65; }
+.hqd-site .home-showcase-service { color: #24222b; border-color: #24222b25; }
+.hqd-site .home-showcase-service:hover { background: #ffffff80; color: #b94310; }
+.hqd-site .home-showcase-service-detail { color: #686174; }
+.hqd-site .home-showcase-service-arrow { border-color: #24222b50; }
+
+.hqd.hqd-site .hqd-cta {
+  background: radial-gradient(90% 120% at 100% 0%, #ffb36855, transparent 55%), #eae3da;
+  color: #1c1b1a;
+  border-color: #d8cec4;
+}
+.hqd.hqd-site .hqd-cta .hqd-intro,
+.hqd.hqd-site .hqd-cta .hqd-body { color: #655d55; }
+.hqd.hqd-site .hqd-cta .hqd-contact-list a { color: #1c1b1a; }
+.hqd.hqd-site footer input[type="email"] { background: #fffdf9; color: #1c1b1a; border-color: #cfc3b7; }
+.hqd.hqd-site footer input[type="email"]::placeholder { color: #817a74; }
+.hqd.hqd-site section.hqd-hero-section,
+.hqd.hqd-site .hqd-page-panel {
+  background: radial-gradient(ellipse at 50% 110%, #ffb36833, transparent 48%), #f5f2ed;
+  border-color: #d8cec4;
+  color: #1c1b1a;
+}
+.hqd.hqd-site .hqd-input { background: #fffdf9; color: #1c1b1a; }
+.hqd.hqd-site .hqd-form-shell { background: #fffdf9; }
+.hqd.hqd-site .hqd-review-dialog { background: #fffdf9; }
+.hqd.hqd-site .hqd-card,
+.hqd.hqd-site .hqd-stat,
+.hqd.hqd-site .hqd-perk { background: #fffdf9; color: #1c1b1a; }
+.hqd.hqd-site main section.bg-carbon { background: #eee8df; color: #1c1b1a; }
+.hqd.hqd-site main section.bg-carbon h2,
+.hqd.hqd-site main section.bg-carbon p,
+.hqd.hqd-site main section.bg-carbon li,
+.hqd.hqd-site main section.bg-carbon a:not(.bg-primary) { color: #4d463f; }
+.hqd.hqd-site main section.bg-carbon h2 { color: #1c1b1a; }
+.hqd.hqd-site main section.bg-carbon .border-white\/12,
+.hqd.hqd-site main section.bg-carbon .border-white\/25 { border-color: #cfc3b7; }

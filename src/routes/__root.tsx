@@ -57,7 +57,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: BRAND.name },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#111416" },
+      { name: "theme-color", content: "#f5f2ed" },
     ],
     links: [
       { rel: "stylesheet", href: expertSignupCss },
@@ -134,7 +134,7 @@ function RootComponent() {
       >
         Skip to content
       </a>
-      <div className={privateAudit ? undefined : "hqd dark hqd-site"}>
+      <div className={privateAudit ? undefined : "hqd hqd-site"}>
         {!privateAudit && !platformHome && <SiteHeader />}
         <main id="main" key={pathname}>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

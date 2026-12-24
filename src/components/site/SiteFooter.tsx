@@ -37,7 +37,7 @@ export function SiteFooter() {
     ...readInquiryContext(location.search),
   });
   return (
-    <footer className="bg-carbon text-[oklch(0.9_0.006_90)]">
+    <footer className="studio-footer">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
         <div className="studio-footer-head">
           <span>HAVE SOMETHING IN MIND?</span>
@@ -47,7 +47,7 @@ export function SiteFooter() {
         </div>
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
-            <Logo variant="mono" size={30} />
+            <Logo variant="gradient" size={30} />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[oklch(0.78_0.008_90)]">
               {BRAND.positioning}
             </p>
@@ -113,7 +113,7 @@ export function SiteFooter() {
                 Notes on websites, apps, automation and content. Unsubscribe any time.
               </p>
             </div>
-            <NewsletterSignup variant="dark" />
+            <NewsletterSignup variant="light" />
           </div>
         </div>
 
@@ -121,7 +121,7 @@ export function SiteFooter() {
           <p>
             &copy; {new Date().getFullYear()} {BRAND.legalName}. {BRAND.descriptor}.
           </p>
-          <TrustpilotBadge tone="dark" />
+          <TrustpilotBadge tone="light" />
           <p>
             {BRAND.name} was previously {BRAND.formerlyKnownAs}.
           </p>

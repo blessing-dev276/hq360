@@ -21,7 +21,7 @@ function ExpertsPage() {
   const { team, experts, loading } = useExpertDirectory();
 
   return (
-    <div className="hqd dark">
+    <div className="hqd">
       <MarketingHero
         eyebrow="The people behind HQ360"
         title={

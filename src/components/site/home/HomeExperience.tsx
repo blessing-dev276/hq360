@@ -15,7 +15,7 @@ export function HomeExperience() {
   const directory = useExpertDirectory();
 
   return (
-    <div className="hqd dark">
+    <div className="hqd">
       <HomeShowcase />
 
       <section id="work" className="hqd-section">

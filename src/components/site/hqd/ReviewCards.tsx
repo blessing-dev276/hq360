@@ -48,7 +48,7 @@ function VerifyDialog({ review, onClose }: { review: PublicReview; onClose: () =
     };
   }, [onClose]);
   return createPortal(
-    <div className="hqd dark">
+    <div className="hqd">
       <div
         className="hqd-review-backdrop"
         role="presentation"

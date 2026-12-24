@@ -95,3 +95,8 @@
   height: 2.5rem;
   color: #ff8500;
 }
+.expert-signup-dialog{background:#fffdf9;color:#1c1b1a;border-color:#d8cec4;box-shadow:0 30px 90px #32251935}
+.expert-signup-dialog p,.expert-signup-dialog label,.expert-signup-dialog small{color:#655d55}
+.expert-signup-dialog input{background:#f5f2ed;color:#1c1b1a;border-color:#d8cec4}
+.expert-signup-dialog__close{background:#f5f2ed;color:#1c1b1a;border-color:#d8cec4}
+.expert-signup-dialog small a{color:#b94310}

@@ -18,13 +18,14 @@ export const Route = createFileRoute("/experts/")({
 });
 
 function ExpertsPage() {
-  const { team, experts, loading } = useExpertDirectory();
+  const { experts, loading } = useExpertDirectory();
 
   return (
     <div className="hqd">
       <MarketingHero
         showVisual={false}
         showFooter={false}
+        showTeam={false}
         eyebrow="The people behind HQ360"
         title={
           <>
@@ -33,33 +34,12 @@ function ExpertsPage() {
             <em>the right people.</em>
           </>
         }
-        description="A connected core team, plus independent writers, designers, developers and marketers approved to work alongside us."
+        description="Meet independent writers, designers, developers and marketers approved to work alongside HQ360."
         primary={{ label: "Meet our experts", href: "#experts" }}
         secondary={{ label: "Become an expert", href: "/expert-signup" }}
       />
 
       <section id="experts" className="hqd-section">
-        <div className="hqd-wrap">
-          <Reveal className="hqd-split">
-            <div>
-              <Eyebrow>Core team</Eyebrow>
-              <h2 className="hqd-h2">HQ360 team</h2>
-            </div>
-            <p className="hqd-split-aside hqd-body">
-              The people who lead HQ360 projects day to day. Tap a card to see their profile.
-            </p>
-          </Reveal>
-          <div className="hqd-people">
-            {team.map((person, index) => (
-              <Reveal key={person.slug} delay={index * 70}>
-                <PersonCard person={person} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="hqd-section" style={{ paddingTop: 0 }}>
         <div className="hqd-wrap">
           <Reveal className="hqd-split">
             <div>

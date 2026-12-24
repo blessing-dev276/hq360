@@ -111,7 +111,9 @@ function RootComponent() {
   // they never get the public SiteHeader/SiteFooter/CookieBanner/etc, and
   // admin-workspace.css / expert-signup.tsx apply hqd's dark palette to
   // themselves directly rather than relying on this wrapper.
-  const platformHome = useRouterState({select: (state) => state.location.pathname === "/"});
+  const platformHome = useRouterState({
+    select: (state) => state.location.pathname === "/expert-websites",
+  });
   const privateAudit = useRouterState({
     select: (state) =>
       state.location.pathname === "/expert" ||
@@ -135,7 +137,13 @@ function RootComponent() {
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
-        {platformHome && <><CookieBanner /><VisitTracker /><ExpertSignupDialog /></>}
+        {platformHome && (
+          <>
+            <CookieBanner />
+            <VisitTracker />
+            <ExpertSignupDialog />
+          </>
+        )}
         {!privateAudit && !platformHome && (
           <>
             <SiteFooter />

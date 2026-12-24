@@ -15,7 +15,7 @@ export function AuthorExperience() {
         title="Authors & Publishers"
         description="From your first draft to your next reader, we help you develop your book, prepare for publication and build an author platform."
         tags={["Writing & editing", "Publishing support", "Author platforms"]}
-        imageIndex={2}
+
         primary={{ label: "Start an author project", href: "#start-project" }}
         secondary={{ label: "Free visibility check", href: "/tools/author-visibility-audit" }}
       />

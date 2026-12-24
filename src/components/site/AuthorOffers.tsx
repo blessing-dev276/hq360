@@ -33,7 +33,7 @@ export function AuthorOfferPage({ offer }: { offer: AuthorOffer }) {
         title={offer.name}
         description={offer.description}
         tags={offer.deliverables.slice(0, 4)}
-        imageIndex={AUTHOR_OFFERS.findIndex((item) => item.slug === offer.slug)}
+
         primary={{ label: "Discuss your project", href: "#author-inquiry" }}
         secondary={{ label: "Explore the service", href: "#service-details" }}
       />

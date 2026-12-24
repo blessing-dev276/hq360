@@ -453,22 +453,16 @@ function ExpertProfilePage() {
           {person.specialties.length > 0 && (
             <Reveal className="hqd-specialties">
               <Eyebrow>Specialties</Eyebrow>
-              <div className="hqd-cards" style={{ marginTop: "1.5rem" }}>
+              <ul className="hqd-specialty-list">
                 {person.specialties.map((item, index) => (
-                  <div key={item} className="hqd-card" style={{ minHeight: "11rem" }}>
-                    <span className="hqd-card-rule" aria-hidden="true" />
-                    <span className="hqd-card-top">
-                      <span className="hqd-num">
-                        <em>#</em>
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                  <li key={item}>
+                    <span className="hqd-specialty-number" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="hqd-card-body">
-                      <h3>{item}</h3>
-                    </span>
-                  </div>
+                    <span>{item}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </Reveal>
           )}
         </div>

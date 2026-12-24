@@ -1653,6 +1653,38 @@
 .hqd-specialties {
   margin-top: clamp(3rem, 7vw, 5rem);
 }
+.hqd-specialty-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 6rem);
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.hqd-specialty-list li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--hqd-line);
+  color: var(--hqd-text);
+  font-size: clamp(1.15rem, 1.7vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.hqd-specialty-number {
+  color: var(--hqd-orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+@media (max-width: 699px) {
+  .hqd-specialty-list {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hqd *,
